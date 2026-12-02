@@ -13,7 +13,7 @@ A scheduled automation that checks a set of companies for a change pays for ever
 | Risk and pressure | lawsuit, outage or breach, bankruptcy, office closing, lost client |
 | Market presence | award, event attendance, new competitor |
 
-One watch listens to sub-events of one family. Two families need two watches on the same companies. A watch takes up to 7,500 companies from three sources that combine as a union: explicit domains, a CRM list, or company filters (size, revenue, owner, funnel stage, market, tag). Filters only narrow companies already in Swan; they never discover new ones. Enrollment syncs once a day.
+One watch listens to sub-events of one family. The family is the automation's trigger type: `workforce_changes`, `funding_and_financials`, `growth_and_expansion`, `strategic_moves`, `risk_and_pressure` or `market_presence`. Two families need two watches on the same companies. A watch takes up to 7,500 companies from three sources that combine as a union: explicit domains, a CRM list, or company filters (size, revenue, owner, funnel stage, market, tag). Filters only narrow companies already in Swan; they never discover new ones. Enrollment syncs once a day.
 
 Page changes on a company's site (pricing, careers, product pages) are a website-change watch: daily, one credit per classified change, with the kind of change described in plain words.
 
@@ -42,9 +42,8 @@ Frontmatter shape (read the live schema under `/agents/automation-schemas/` befo
 name: Hiring watch on target accounts
 enabled: true
 trigger:
-  type: BUSINESS_EVENT
+  type: workforce_changes
   config:
-    eventFamily: workforce_changes
     eventTypes: [hiring_in_sales_department, hiring_in_marketing_department, employee_joined_company]
     companyFilters:
       tagIds: ["<tag id of the target list>"]
