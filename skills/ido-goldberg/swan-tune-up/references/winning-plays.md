@@ -1,6 +1,6 @@
 # Plays that win
 
-Propose the first play that fits the org and does not run there yet. For an org that runs only outbound, start with play 12. Each play names its trigger and the settings it uses. Use only the settings in references/narrow-or-stop-early.md. When the team already runs a play, scale it before you add a new one.
+Propose the first play that fits the org and does not run there yet. references/angles-that-work.md lists 30 more specific angles that won, each with the library playbook that writes its messages. For an org that runs only outbound, start with play 12. Each play names its trigger and the settings it uses. Use only the settings in references/narrow-or-stop-early.md. When the team already runs a play, scale it before you add a new one.
 
 "Positive reply" means a reply that Swan labels positive. "Meeting" means a reply that asks for a meeting.
 
