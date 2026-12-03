@@ -47,7 +47,7 @@ Run every check in references/findings-catalog.md. Each check names its evidence
 
 ## 4. Find the moves that win
 
-A tune-up that only cuts cost is a failure. Before you write the proposal, find at least two moves that raise the goal's number, and put them first. Read references/win-playbook.md and references/winning-plays.md. The moves come from seven places, in this order:
+A tune-up that only cuts cost is a failure. Before you write the proposal, find at least two moves that raise the goal's number, and put them first. Read references/win-playbook.md and references/winning-plays.md. To find moves the org does not run yet, read references/angles-that-work.md: 30 angles that won, each with its moment and the library playbook that builds it. The moves come from seven places, in this order:
 
 1. **Scale what already wins here.** The source, play or sender with the best positive-reply rate in the last 90 days gets more volume: a higher cap, a second sender, the same play on the next list. Say the expected replies at the current rate, and write a standing rule into the agent so its reviews keep growing the winner after the tune-up.
 2. **Turn the winning chat play into an automation.** When the replies come from campaigns built in conversation, the move is a standing automation on the list the team already works.
