@@ -10,4 +10,3 @@ Score each red, amber or green, with evidence.
 - **Outbound:** accounts per rep each week, sequences, sender mapping, LinkedIn connected
 - **Stack connectivity:** which tools actually write to the CRM
 - **People:** budget owner, champion, daily users, willingness to change
-- **Credit fit:** current plan vs modelled usage
