@@ -1,15 +1,17 @@
-# Mode: cockpit — the agency's portfolio view
+# What needs me?
 
-Goal: one Claude artifact the agency comes back to. It's a live overview of every client, what needs them, and what's working.
+Use a fresh agency-only session. The portfolio view consumes approved, agency-visible summaries. Never open raw client workspaces in this session. If a client needs investigation, offer a prompt to start a separate session scoped to that client.
 
-Data: read each client org's summary in turn (status, tracker, change log, run failures, agents waiting on approval, credit pacing, metrics against baseline). Only aggregated summaries leave the client context; NEVER raw records.
+Limit the view to accounts and fields the current operator can still access. Recheck membership before reading stored summaries. Use the managed account list to show coverage. Prefer a permission-checked aggregate if available. Otherwise use authorized summaries saved during individual client sessions. If neither is available, list the accounts without evidence and offer to prepare the first summary separately. Never infer health from silence.
 
-## Artifact sections
+## Show one compact view
 
-1. **Needs you now.** Approvals waiting, failed runs, blocked access, broken brain connections, credit pacing alerts, and clients past a check-in date. Each comes with a one-click prompt such as "/blueprint audit <client>".
-2. **Portfolio table.** Client, stage (waiting on access → audited → scoped → deploying → verified → retainer), plays live, health (red, amber or green), credits used vs plan, result vs baseline, next step and owner.
-3. **What's working.** Top plays across clients, ranked by result.
-4. **What isn't.** Failing plays and recurring errors, with a suggestion: "run /blueprint learn".
-5. **Blueprint changes.** Recent learnings and where they've been rolled out.
+Render an artifact when available, otherwise a short table in chat. Put the most consequential decision first. Show when the data was checked, how many accounts are covered and which summaries are missing or overdue. Refresh on request. Never describe a snapshot as live.
 
-Refresh it by re-running "/blueprint cockpit". Also offer it at the end of any other mode.
+1. **Needs you.** Rank risks to customers first, then blocked launches, approvals, spending and overdue reviews. Give the owner, next decision and a prompt that names only that client.
+2. **Results.** One row per client with play version, outcome versus baseline, period, credit use versus limit and next review. Show unknowns. Compare plays only when measures and windows match.
+3. **Worth repeating.** Recommend a play to investigate when evidence carries across clients. Flag small samples and exceptions. No automatic rollout.
+
+## Update a summary
+
+In the individual client session, show the operator exactly which aggregates would be visible to the agency. Respect the client's sharing rules and verify the agency audience. With approval, save only the allowed fields and timestamp using `references/file-structure.md`. Exclude personal details, raw replies, credentials, logs and private notes. If sharing is restricted, omit the summary.
