@@ -45,6 +45,8 @@ Show the old wording in grey italic, never struck through: a strike-through says
 2. A full backup of every file stays as it is today.
 3. If something looks wrong, the change is undone. If you need one piece of old content, it is found in the backup and brought back.
 
+Then one line with the number of approval forms: "Swan asks you to approve each removed skill once more: {N} short forms at the end."
+
 ## The decision line
 
 One sentence that names the change and its size: "Apply the cleanup: 138 skills become 35, SWAN.md goes from 11,000 to 6,000 characters, and 44 live playbooks get shorter. Nothing is sent, and no agent or automation is deleted." Then the questions that block a part, if any.

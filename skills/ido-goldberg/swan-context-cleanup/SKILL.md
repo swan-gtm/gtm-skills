@@ -4,7 +4,7 @@ title: Swan context cleanup
 description: |
   Use this skill when a team's Swan setup has grown past what its agents can follow: the same rule written in many skills and playbooks, older copies of a rule that still say the opposite, skills that hold rules, facts or past events instead of steps, long playbooks, agent memory that became a run diary, and agents that block work the team already allowed. Typical asks: "clean up our Swan context", "simplify our skills", "our agents read too much", "Swan still follows an old rule", "why does Swan block what we allowed", "reorganize our Swan setup". Run it as an admin from Claude, Claude Code or another client with the Swan connector attached.
 
-  It rebuilds the setup so that each statement lives in one place, the right place, and other files link to it. First it shows one page: what goes where, the conflicting rules it found, the skills it removes, combines and moves, and the questions only a person can answer. After one yes it applies the whole change, keeps a backup of every file it touched, and can undo all of it or one file.
+  It rebuilds the setup so that each statement lives in one place, the right place, and other files link to it. First it shows one page: what goes where, the conflicting rules it found, the skills it removes, combines and moves, and the questions only a person can answer. After one yes it applies the whole change (Swan asks once more for each delete), keeps a backup of every file it touched, and can undo all of it or one file.
 category: RevOps
 workflow: false
 tags:
@@ -48,7 +48,7 @@ Write each new file as a draft from its own statements, within its budget (refer
 
 ## 6. Show one page and get one yes
 
-Write the page with references/cleanup-page.md. It opens with the what-goes-where map, then shows today's mess in numbers and the worst conflicts, then the changes by skill name, then the questions. Ask once. A change that a question blocks waits; the rest goes ahead.
+Write the page with references/cleanup-page.md. It opens with the what-goes-where map, then shows today's mess in numbers and the worst conflicts, then the changes by skill name, then the questions. Ask once. A change that a question blocks waits; the rest goes ahead. Swan still shows its own approval form for each delete and each undo. Say on the page how many to expect, and do the deletes last, together.
 
 ## 7. Apply, read back, close
 
