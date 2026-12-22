@@ -1,7 +1,7 @@
 ---
 name: Emilia Korczynska
 avatarUrl: "https://www.gtmskills.com/authors/emilia-korczynska.jpg"
-title: "VP of Marketing @ Userpilot"
+title: "Founder @ ZenABM"
 linkedinUrl: "https://linkedin.com/in/emiliakorczynska"
 companyDomain: zenabm.com
 ---

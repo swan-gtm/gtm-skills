@@ -1,7 +1,7 @@
 ---
 name: Maja Voje
 avatarUrl: "https://www.gtmskills.com/authors/maja-voje.jpg"
-title: Founder
+title: "Founder @ GTM Strategist"
 linkedinUrl: "https://linkedin.com/in/majavoje"
 companyDomain: gtmstrategist.com
 ---
