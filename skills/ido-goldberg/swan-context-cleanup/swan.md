@@ -54,6 +54,7 @@ Create `/brain/workspace/org/_system/context-cleanup/{YYYY-MM-DD}/`. Start every
 ## Test (step 5)
 - Chats: `list-conversations` for the last 30 days, then `get-conversation` for 3 to 5 requests that touch the rules you moved.
 - Runs: `swan-search-executions` for 3 to 5 recent runs of rewritten live automations, then `swan-fetch-execution` for the event and the decision of each run.
+- Text read per run: `swan-fetch-execution` with `view: debug` lists every file a run opened. It is 100,000 to 500,000 characters, so use it only in a client that can save the result to a file. Otherwise take the files the playbook and its skills link. Add the sizes of the files the run loads by itself (SWAN.md, USER-PREFS.md, AGENT.md, the agent's MEMORY.md, PLAYBOOK.md).
 - For each case, write down the decision with today's files and with the drafts. With sub-agents, use three: one reads only today's files, one reads only the drafts, and one compares the two answers. Never give the drafts to the first or today's files to the second.
 
 ## Apply (step 7)
@@ -62,7 +63,8 @@ Create `/brain/workspace/org/_system/context-cleanup/{YYYY-MM-DD}/`. Start every
 3. Write in this order: org knowledge pages and event folders, SWAN.md, skills and their reference files, AGENT.md, PLAYBOOK.md, agent memory, writing instructions. Then the archive and the deletes.
 4. How to write each kind:
    - A new page or skill: `fs-write-file`. A new skill is `/brain/skills/org/{slug}/SKILL.md` with `title`, `description` and `scope`, and no `id`.
-   - A rewritten skill, SWAN.md, AGENT.md or PLAYBOOK.md: read it with `fs-read-file`, then write the whole file with `fs-write-file`. Keep the frontmatter: `id`, `name`, `goal`, `tools`. In AGENT.md change only the body and the `skills` list.
+   - A rewritten skill, SWAN.md, AGENT.md or PLAYBOOK.md: read it with `fs-read-file`, then write the whole file with `fs-write-file`. Keep the frontmatter: `id`, `name`, `goal`, `tools`. In AGENT.md change only the body and the `skills` list. Frontmatter must stay valid YAML: quote a value that holds ": ". A skill description holds at most 200 characters, and an AGENT.md body at most 3,000.
+   - A skill's folder name comes from its title, so a new title renames the folder. Swan then rewrites markdown links to it, but not paths written as plain text. After a rename, search every file in scope for the old path (`grep -rlF "/brain/skills/org/{old-slug}"`) and rewrite each match, and change the slug in every AGENT.md `skills` list.
    - A skill list: add the skills that the agent's live playbooks name, swap a merged skill for the skill that took it in, and drop a deleted skill. Skill entries are `{org|personal|system}/{slug}`.
    - A pause or a setting (only with the yes): `fs-edit-file` on `config.json`, for example `enabled: false`.
    - Writing instructions (only with the sender's yes): `swan-update-sender-settings` with `instructions` and `instructionsMode`. They hold at most 5,000 characters.
@@ -78,7 +80,9 @@ Create `/brain/workspace/org/_system/context-cleanup/{YYYY-MM-DD}/`. Start every
 - Old versions are kept for 30 days after a newer save, then only the newest 100 saves of each file. Keep `backup/` for 30 days, then delete the cleanup folder.
 
 ## Success criteria
-- Every hard rule in the ledger is in exactly one home, with the same meaning.
+- Every hard rule in the ledger is in exactly one home, with the same meaning: the most specific place that covers every run that must obey it.
+- SWAN.md holds only rules that are true for every run, every time. No shared rules page exists, and no file says "apply the rules in".
+- No replay case reads more text after the cleanup than before.
 - SWAN.md is 6,000 characters or less, each AGENT.md and live PLAYBOOK.md 4,000 or less, each SKILL.md 8,000 or less.
 - Every skill is a procedure named for its task, and every agent can reach the skills its live automations name.
 - No live file links a deleted file.

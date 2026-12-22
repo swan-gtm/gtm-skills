@@ -19,15 +19,37 @@ Ask the questions in order. Stop at the first yes.
 | 9 | Is it data a method updates on each run: a queue, a ledger, counts, a roster? | Saved data | A named file in the agent's memory folder, or a custom object for rows | The counts behind a weekly kill switch |
 | 10 | Is it what an agent learned from its own results? | A learning | The agent's MEMORY.md: Hypotheses, Decisions (dated) or Lessons (with evidence) | "Openers that name the trigger got 2x replies" |
 | 11 | Is it a fact about the company, product, buyers, customers, competitors or team? | A fact | An org knowledge page, one subject per file, linked from SWAN.md | Buyer personas, approved customer results |
-| 12 | Does it say what the work must always or never produce: who to target, the sender, the channel, approval, a hard stop? | A rule | By scope: SWAN.md for the org, AGENT.md for every automation of one agent, PLAYBOOK.md for one automation | "A reply holds only the person who replied" |
+| 12 | Does it say what the work must always or never produce: who to target, the sender, the channel, approval, a hard stop? | A rule | The most specific place that covers every run that must obey it. See "Where a rule lives" below | "A reply holds only the person who replied" |
 | 13 | Does it say how to do a task: the steps, the checks inside a step, how to pick a person, the shape of the output? | A procedure | A skill named for the task when two or more automations or chats use it; the PLAYBOOK.md when one automation alone uses it | "Process an opt-out", "Write a cold sequence" |
 | 14 | Is it a long text to read, not to follow: a transcript, a report, research? | A document | `/brain/workspace/org/docs/`, never a source of rules | A call transcript |
 | 15 | None of these | Noise | Nowhere | |
 
 Two rules sit on top of the map:
 
-1. **Write each thing once.** Other places link to it by full path. In one org, one rule was copied into 38 files.
-2. **A rule for one task stays with that task.** A rule for one step of one skill stays in that skill. A rule for one event goes in that event's folder. Only a rule for all work goes in SWAN.md.
+1. **Write each thing once.** In one org, one rule was copied into 38 files.
+2. **A rule lives in the most specific place it can.** It sits where the work that obeys it happens, so only the runs that need it read it.
+
+## Where a rule lives
+
+Ask who must obey the rule. Do not ask how many files it appears in. A rule that appears in ten skills is not an org rule for that reason: it is often one check that ten skills run.
+
+Go down this list and stop at the first place that covers every run that must obey the rule:
+
+| Who must obey it | Its home | Example |
+|---|---|---|
+| One step of one skill | That step, on the skill's page for the step (SKILL.md, or the step's reference file in a large skill) | "In the opt-out check, an unsubscribe from any address at the domain counts for the whole domain" |
+| Every use of one skill | That skill's SKILL.md | "Write an outreach email: never quote a customer result that is not in the proof list" |
+| One event | That event's folder | "Invites for the spring trade show go only to the booth-meeting list" |
+| One automation | Its PLAYBOOK.md | "At most 5 invites a day from this list" |
+| Every automation of one agent | That agent's AGENT.md | "This agent never sends; it only drafts" |
+| One person | That person's USER-PREFS.md | "I approve every draft from my inbox" |
+| Every run in the org, or every contact with a person, always and with no exception | SWAN.md | "Never contact a person who opted out", "Never send an automatic reply", "Always write the brand name as Acme" |
+
+SWAN.md holds only rules that are true for every run, every time. When a rule has an exception, or applies to only some work, it is not a SWAN.md rule. In one org with 263 rules, 18 qualified. When more than 25 rules qualify for SWAN.md, check each one again.
+
+When several skills run the same check, the rule goes into the skill that does the check, and the other skills call that skill. "Who may be contacted" rules go into the skill that checks a contact before outreach, not into SWAN.md and not into each outreach skill.
+
+**Never build a shared rules page.** A page such as `RULES.md` or "Outreach rules" that skills and playbooks link ("Apply the rules in RULES.md") makes every run read every rule. In one org, a cleanup moved 263 task rules out of their skills into one rules page and 7 topic pages, because each rule appeared in several skills. Almost every run then read the rules page, and the rule text that a run read went up from 52,000 to 113,000 characters on average. A simple reminder run read rules about the dates of one trade show and one rep's paused campaign.
 
 ## Budgets
 
@@ -47,12 +69,12 @@ A run that loads SWAN.md, USER-PREFS.md, AGENT.md, MEMORY.md and PLAYBOOK.md rea
 ## Hard cases
 
 - **Split a sentence that mixes kinds.** "Never email companies under 50 employees; they go to self-serve" is a fact (the size line), a rule (never email them) and a routing step. Each part goes to its home. A reason stays on the same line as its rule.
-- **A skill that holds no steps is not a skill.** "Opt-outs and holds" is a set of rules: it goes to SWAN.md or a rules page. "Our product" is a fact: it goes to a knowledge page. A rep's writing style is voice: it goes to that rep's writing instructions. A past event is an event folder.
+- **A skill that holds no steps is not a skill.** "Opt-outs and holds" is a set of rules with no steps. Its few rules that every contact must obey go to SWAN.md. The others go into the skill that does that check, for example "Process an opt-out", at the step that applies them. "Our product" is a fact: it goes to a knowledge page. A rep's writing style is voice: it goes to that rep's writing instructions. A past event is an event folder.
 - **Writing instructions hold voice, never procedure.** Angles, offers, sequence steps and approval rules in a sender's writing instructions move to a skill or a rule home. Only the voice stays.
 - **Automatic sending is a rule, not a setting.** Turning approval off does not make sequences send by themselves; the automation must say to send automatically. Keep that line in the playbook or AGENT.md. Never drop it as "already set".
 - **A setting written as text** is dropped only when the setting already holds the same value. When the values differ, it is a question, not a drop.
 - **Saved data keeps its path** while a live playbook reads it. Move it only when the same change rewrites that playbook.
-- **An org that keeps its rules in one linked page** (for example `RULES.md`) keeps that page. SWAN.md then holds one line that links it, and never a second copy of the rules.
+- **An org that already keeps its rules in one linked page** (for example `RULES.md`): move its always-true rules to SWAN.md and each other rule to the skill, automation or agent that obeys it. Then remove the page and every "apply the rules in" line that links it. Keep the rule numbers when people refer to them.
 - **A personal file** (one person's examples, notes, drafts) goes to that person's folder under `/brain/workspace/users/`.
 - **An exception lives next to the narrowest rule it changes.** An exception for one person in one skill never moves to SWAN.md.
 

@@ -7,7 +7,7 @@ After the map, every skill gets one of four outcomes. The page shows them by ski
 | Remove | Nothing reaches it: no agent lists it, no live playbook or reachable skill links it, and no person asked for it in the last 30 days | Archived in the cleanup folder. Its rules still go through the ledger first |
 | Combine | It shares most of its steps with other skills | One skill named for the task, with one method file for each difference |
 | Move | It holds no steps: rules, facts, voice, one event, saved data or history | Each part goes to its home; the skill is archived |
-| Keep | It is a procedure for one task and no other skill does the same steps | Rewritten within budget, rules for the org or agent moved out |
+| Keep | It is a procedure for one task and no other skill does the same steps | Rewritten within budget. Its always-true org rules go to SWAN.md; its own rules stay, each on the step that applies it |
 
 ## Combine by steps, not by topic
 
@@ -27,7 +27,9 @@ Before a merge, read the steps of every skill in the family, not only the descri
 - The description says when to use it, in the words people use when they ask for it.
 - SKILL.md holds the steps, at most 8,000 characters. It names each reference file and says which step opens it.
 - Reference files hold templates, examples (at most three for each method), long tables, and one method each for the differences.
-- A skill says how, never whether. "Do not contact competitors" is a rule and goes to its home. "To check a competitor, look up the domain in the competitor list" is a step.
+- A skill holds the rules that its own steps apply, and each rule sits on the step that applies it. "In the contact check, a reply in the last 90 days holds only the person who replied" stays in the contact-check skill, at that step. In a large skill with one reference file per step, the rule goes on that step's file, so a run that does not do the step does not read it.
+- A skill never holds a rule that is true for every run, every time ("never contact a person who opted out"). That rule goes to SWAN.md once, and the skill does not repeat it.
+- A skill never says "apply the rules in RULES.md" or links a shared rules page.
 
 ## Events
 
