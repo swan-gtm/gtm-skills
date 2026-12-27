@@ -1,6 +1,6 @@
 # Install Swan Agency
 
-**Version 1.3.1 · 2026-12-28**
+**Version 1.4.0 · 2026-12-28**
 
 Paste this into Claude after the release is on the public main branch.
 
@@ -72,6 +72,10 @@ Town Hall reads agency tickets directly from the client overview. Opening a summ
 4. Update the same artifact using the Install steps. Preserve its link, privacy settings and connector name. Keep the new version number. Recheck the agency, one client and the displayed version. Never update on a schedule without approval. If the operator requests a weekly check, schedule a notification only.
 
 ## Release notes
+
+### 1.4.0 · 2026-12-28
+
+Build is now an illustrated gallery of Swan’s agent playbook. Each agent has its own page with how it works, an example where the playbook has one, when it fits and its setup prompt. An agent is set up with one starting method. Three prompts improve what a client already has: two use the Swan tune-up skill and one uses the Swan context cleanup skill. No permissions changed.
 
 ### 1.3.1 · 2026-12-28
 
