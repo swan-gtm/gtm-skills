@@ -25,7 +25,7 @@ The method survives an argument only if these rules are applied mechanically. Wr
 
 Three runs turn a coin flip into a count: 0 of 3 and 3 of 3 are different facts. With 12 to 20 prompts that is 36 to 60 runs per engine, enough for an engine-level rate and not enough for a per-prompt rate — report per prompt as counts, per engine as rates.
 
-Use a Wilson score interval. At 6 of 48 the 95% interval runs from about 6% to 25%; at 1 of 3 it runs from about 2% to 91%. Two intervals that overlap mean the difference has not been demonstrated, so the honest sentence is that nothing moved.
+Use a Wilson score interval. At 6 of 48 the 95% interval runs from about 6% to 25%; at 1 of 3 it runs from about 6% to 79%. Two intervals that overlap mean the difference has not been demonstrated, so the honest sentence is that nothing moved.
 
 ## Breaks, and the two ways a series lies
 
