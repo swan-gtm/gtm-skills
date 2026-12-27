@@ -22,11 +22,11 @@ Score every candidate account before running contact enrichment:
 
 ## Signal freshness and quality gate
 
-A signal earns points only when it answers "why now?" and links to a primary URL:
+A signal counts only when it answers "why now?" and links to a primary URL. This gate decides whether something counts as a signal at all; the points come from its age, using the Live timing signal row in the table above.
 
-- **High value (15 to 20 pts):** New pricing tier or packaging change, relevant job openings in the buyer's team (2+ roles), new funding round within 6 months, executive hire in the target function, public integration launch.
-- **Medium value (8 to 14 pts):** Active blog or changelog shipping cadence in a relevant product area, new regional office or compliance certification (such as SOC 2 or ISO 27001).
-- **Zero value (0 pts, cut it):** Generic mission statements, boilerplate "About Us" copy, or undated directory summaries.
+- **Strong signal:** New pricing tier or packaging change, relevant job openings in the buyer's team (2+ roles), new funding round, executive hire in the target function, public integration launch.
+- **Weaker signal (use only when nothing stronger exists):** Active blog or changelog shipping cadence in a relevant product area, new regional office or compliance certification (such as SOC 2 or ISO 27001).
+- **Not a signal (cut it):** Generic mission statements, boilerplate "About Us" copy, or undated directory summaries.
 
 ## Buying committee role map
 

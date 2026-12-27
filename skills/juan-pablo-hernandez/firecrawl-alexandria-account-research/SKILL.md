@@ -1,6 +1,6 @@
 ---
 name: firecrawl-alexandria-account-research
-title: Account and lead research with Firecrawl Alexandria
+title: Account research with Firecrawl
 description: |
   Use this skill when preparing a pre-call account brief, expanding from winning
   customers to company lookalikes, mapping a target account's buying committee,
@@ -18,7 +18,7 @@ Use this skill before an outbound campaign, territory expansion, or discovery ca
 
 ## Core workflow
 
-This play pairs `firecrawl-alexandria`, Lead Gen, and Lead Research workflows through [Firecrawl Alexandria](https://alexandria.firecrawl.dev/categories/company) (also covered in the [pre-call account research guide](https://alexandria.firecrawl.dev/guides/research-an-account-before-a-sales-call)) with live website reads so reps walk into calls with current facts rather than stale database snapshots. Keep CRM reads and writes in plain GTM verbs so the workflow adapts to any CRM or spreadsheet.
+This play pairs structured company and people data from [Firecrawl Alexandria](https://alexandria.firecrawl.dev/categories/company) with live website reads so reps walk into calls with current facts rather than stale database snapshots. Keep CRM reads and writes in plain GTM verbs so the workflow adapts to any CRM or spreadsheet.
 
 ### 1. Scope the target and check the CRM first
 
@@ -28,7 +28,7 @@ This play pairs `firecrawl-alexandria`, Lead Gen, and Lead Research workflows th
 
 ### 2. Pull structured firmographics and score fit
 
-- Enrich each domain through [Firecrawl Alexandria](https://alexandria.firecrawl.dev/categories/company) company providers to capture headquarters, headcount, industry, funding history, and detected technologies.
+- Enrich each domain through the Alexandria company providers to capture headquarters, headcount, industry, funding history, and detected technologies.
 - Read `references/account-brief-rubric.md` to score account fit (0 to 100) and assign Tier A, Tier B, or Disqualify before moving to contact lookups.
 - When expanding territory from 3 to 5 closed-won customers, run lookalike discovery first and filter candidates through the same ICP rubric before enriching contacts. Read `references/waterfall-and-lookalikes.md` for provider order and credit guardrails.
 
