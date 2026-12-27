@@ -1,6 +1,6 @@
 # Install Swan Agency
 
-**Version 1.3.0 · 2026-12-28**
+**Version 1.3.1 · 2026-12-28**
 
 Paste this into Claude after the release is on the public main branch.
 
@@ -15,7 +15,7 @@ For a local review, attach this guide and [swan-agency.html](swan-agency.html) t
 1. **Check the host.** Use Claude web or desktop with artifact creation and [connected apps in artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them) enabled. For [Claude Code](https://code.claude.com/docs/en/artifacts#pull-live-data-with-mcp-connectors), use a connector on the viewer’s Claude account. A local-only server cannot supply the published artifact. Never ask for a token.
 2. **Get the source.** Use the attached pair or the installed skill’s sibling HTML when available. For a public install, download [the raw HTML](https://raw.githubusercontent.com/swan-gtm/gtm-skills/main/skills/ido-goldberg/swan-agency/references/swan-agency.html) as a file using code execution. Never reconstruct it from a chat preview. Check it starts with a doctype, ends in `</html>` and the settings version matches this guide. If unavailable or truncated, request the complete file. Do not build a substitute.
 3. **Identify the connector.** Use the exact Swan connector name shown by Claude. If several match, ask which to use. If missing, ask the user to connect Swan in [Connectors](https://claude.ai/customize/connectors). Check for `call-agency-read-tool`. Call it with `{"tool":"agency-get-overview","arguments":{}}`. Always include `arguments`. For a client read, put `orgId` inside that object. If the overview operation is unavailable, the same shared tool can run `agency-list-orgs`. Town Hall uses `agency-get-client-overview` with `decisions.agency` and `decisions.agencyTickets`. If neither agency route exists or the user declines permission, explain the limitation and offer a demo. Never substitute a single workspace or try to work around a denied permission.
-4. **Prepare one file.** Copy the HTML byte for byte as `index.html`. Only change `orgCreation`, `ticketActions` and `connector` in the JSON inside `<script id="settings">`. The connector defaults to `Swan`. For a different name, serialize the name as a JSON string and escape every literal less-than character as `\u003c` before inserting it. Preserve the version, embedded licenses, font and saved catalog. No build, network assets or customer exports are needed.
+4. **Prepare one file.** Copy the HTML byte for byte as `index.html`. Only change `orgCreation`, `ticketActions` and `connector` in the JSON inside `<script id="settings">`. The connector defaults to `Swan`. For a different name, serialize the name as a JSON string and escape every literal less-than character as `\u003c` before inserting it. Preserve the version, embedded licenses, fonts and saved catalog. No build, network assets or customer exports are needed.
 5. **Create the private artifact** titled **Swan Agency** with this file and the MCP capability below. Use the exact connector name for `server` too. Omit unavailable tools and report affected sections. Ask whether to enable ticket actions and explain that resolving can resume work and send approved messages. Without explicit permission or if the ticket read or write tool is unavailable, set `ticketActions` to `false` and omit `call-tickets-write-tool`. Separately ask whether to enable organization creation. Only enable it for an agency admin who approves this permission and has access to `agency-create-org`. Otherwise set `orgCreation` to `false` and omit `call-agency-write-tool`. Never add other write tools, turn on live sharing or publish a public link. For a demo, omit the capability. If the host cannot create a connector-backed artifact, explain that limitation. An HTML preview alone runs the demo.
 6. **Verify.** Ask the viewer to open the artifact and review the connector permissions. Confirm **Live** with the expected agency and one known client. Refresh, open the client and check the visible agency count in Town Hall against the same viewer’s open assignments. Confirm **Portfolio → Copy prompt to check for updates** shows this version. Do not paste real records into the handoff. A **Demo** label means live setup is incomplete.
 
@@ -72,6 +72,10 @@ Town Hall reads agency tickets directly from the client overview. Opening a summ
 4. Update the same artifact using the Install steps. Preserve its link, privacy settings and connector name. Keep the new version number. Recheck the agency, one client and the displayed version. Never update on a schedule without approval. If the operator requests a weekly check, schedule a notification only.
 
 ## Release notes
+
+### 1.3.1 · 2026-12-28
+
+The header pairs the official Swan mark with “Agency” in Caveat Bold. The lettering is embedded for offline use. No permissions changed.
 
 ### 1.3.0 · 2026-12-28
 
