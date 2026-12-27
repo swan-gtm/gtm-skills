@@ -3,6 +3,7 @@ name: Shubham Grover
 title: Marketing consultant, B2B search
 linkedinUrl: https://www.linkedin.com/in/shubhamgrover29
 companyDomain: admomenta.com
+avatarUrl: "https://www.gtmskills.com/authors/shubham-grover.jpg"
 email: hello@admomenta.com
 ---
 
