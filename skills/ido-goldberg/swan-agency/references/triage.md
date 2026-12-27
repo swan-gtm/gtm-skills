@@ -5,7 +5,8 @@ Use the thresholds below to interpret a flag. The live overview supplies its own
 | Signal | What to check | Decision |
 | --- | --- | --- |
 | Inactive plan | Confirm status and renewal with the payer. | Keep it out of active totals. Check the inactive filter before assuming access was lost. |
-| Blocked | Empty balance with live automations, repeated failures or a blocked agent. | Find the dependency stopping work. A single failed run in seven days alone does not establish a repeated failure. |
+| Critical (red) | An active client is out of credits, or more than half the agents are blocked or more than half the enabled automations repeatedly fail. Either majority requires at least two affected. | Check the balance in Treasury or the shared cause in Barracks. Count affected automations, never individual failed runs. |
+| Needs attention (amber) | One blocked agent, exactly half affected, unknown totals with a blocker, or an isolated recurring failure. | Check the individual blocker. Two of three blocked agents qualify as critical. Two of four stay amber. |
 | Low credits | At most 10% of the plan remains. Estimate whole days left as remaining credits × 30 divided by credits used over 30 days, rounded down. | Compare with renewal. With zero spend or missing data, skip the projection. |
 | Late reviews | Latest review more than seven days old, absent or unavailable. | Inspect the last successful run before reporting progress. |
 | Stale KPI | Time since the last successful refresh exceeds the configured interval. | Check the source. Keep the last good value and its date. Never invent a replacement reading. |
@@ -17,6 +18,8 @@ Use the thresholds below to interpret a flag. The live overview supplies its own
 The map uses the larger of the personal and team ticket counts because they can overlap. **Town Hall → To do** has a narrower scope. The client overview counts open tickets assigned to current agency members. It excludes client-owned, snoozed and expired tickets. An Admin in that client workspace sees all agency assignments there. A Member sees only their own. Zero means no visible assignments for this viewer. Refresh after membership or assignment changes.
 
 Use the overview total even when the list is shorter. It returns at most 50 summaries, newest first. If the total is 63, the oldest 13 are outside this view. Check the source for deadlines before declaring anything clear. Account checks and outreach approvals are separate from the ticket count. If the overview lacks the agency fields, report unavailable coverage and avoid guessing ownership.
+
+When ticket actions are enabled, open one agency assignment and answer each outstanding request. Inspect the recipient and full content of any staged send. Choose **Review answer** and confirm only if the client and effects match. Snoozing temporarily hides the ticket. Dismiss with a reason only when the run should stop without receiving an answer. If the result is uncertain, check the ticket in the source before retrying.
 
 **Open** separately checks up to 500 visible tickets in pages of 25. Use it to find overdue client follow-ups. When the agency list is incomplete or access is limited, the list groups tickets by person without assigning them to a team. Closed and snoozed tabs cover up to 100 each. Harbor checks up to 500 approvals in pages of 50. When the limit is reached, describe the visible subset and check the source for older work before claiming the queue is clear.
 

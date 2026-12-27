@@ -3783,6 +3783,59 @@ main.book {
 .islandPanel .reading .copyPrompt .full { margin: 0; }
 .islandPanel .reading .copyPrompt summary { color: var(--soft); font-size: 13px; }
 .islandPanel .reading .copyPrompt details { margin-top: 4px; }
+.ticketEditor { text-align: left; }
+.ticketEditor h2:focus { outline: 0; }
+.ticketEditor .ticketPair { display: flex; gap: 10px; margin-top: 10px; }
+.ticketPair button { flex: 1; min-width: 0; font-size: 14px; }
+.ticketEditor .ticketChoice {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--line);
+  line-height: 1.45;
+  gap: 10px;
+  white-space: normal;
+  padding: 11px 12px;
+  font-size: 14px;
+}
+.ticketChoice:before {
+  content: '';
+  box-sizing: border-box;
+  flex: 0 0 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--soft);
+  align-self: flex-start;
+  margin-top: 2px;
+}
+.ticketChoice[aria-pressed=true] {
+  border-color: var(--green);
+  background: color-mix(in srgb, var(--green) 9%, transparent);
+}
+.ticketChoice[aria-pressed=true]:before { border: 5px solid var(--green); }
+.ticketChoice span span { display: block; color: var(--body-ink); font-weight: 450; margin-top: 3px; }
+.ticketChoice small { color: var(--green); margin-left: 8px; font-size: 12px; }
+.ticketEditor textarea {
+  width: 100%;
+  resize: vertical;
+  background: var(--base);
+  color: var(--ink);
+  font: inherit;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  padding: 10px;
+}
+.ticketEditor :is(.request, .ticketResponse, .staged, .ticketEffect, [role=alert], textarea),
+.ticketEditor > .ticketChoice, .request > .ticketChoice { margin-top: 10px !important; }
+.ticketEditor .ticketResponse { white-space: pre-wrap; font-weight: 650; color: var(--green); }
+.ticketEditor .ticketEffect { border-top: 1px solid var(--line); padding-top: 12px; }
+.ticketEditor [role=alert] { color: var(--bad); }
+.staged > small { display: block; color: var(--soft); }
+.staged dl { margin: 10px 0; border-left: 2px solid var(--line); padding-left: 12px; }
+.staged dt { font-size: 12px; color: var(--soft); font-weight: 600; text-transform: capitalize; }
+.staged dd { margin: 0 0 8px; white-space: pre-wrap; }
 .islandPanel .reading.thread h2 { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
 .islandPanel .reading.thread > p, .reading .timeline .readingNote { margin-top: 8px; }
 .islandPanel .reading.thread > h1 + small { margin: 8px 0 16px; }
@@ -3796,7 +3849,7 @@ main.book {
   <body>
     <div id="root"></div>
     <script id="settings">
-const AGENCY = Object.freeze({"connector":"Swan","version":"1.1.0"});
+const AGENCY = Object.freeze({"connector":"Swan","version":"1.2.0","ticketActions":true});
     </script>
     <script id="saved-library" type="application/json">
 {
@@ -4140,7 +4193,7 @@ function Ar(t) {
                   ]),
                 ]
               : [];
-      let p = L === 3 ? 260 : 1800 + ((L * 803) % 4200),
+      let p = L === 12 ? 0 : L === 3 ? 260 : 1800 + ((L * 803) % 4200),
         s = [5, 24, 13, 7, 19, 16][L % 6];
       return {
         orgId: I,
@@ -4157,7 +4210,7 @@ function Ar(t) {
         failedRunsLast7Days: L === 0 ? 3 : 0,
         sentToday: [0, 61, 34, 9, 45, 22][L % 6],
         reviews: Array.from({ length: 2 + ((L + 1) % 3) }, (i, m) => ({
-          status: m === 0 && L % 8 === 0 ? 'BLOCKED' : m === 0 && L % 6 === 2 ? 'BEHIND' : 'ON_TRACK',
+          status: (L === 8 ? m < 2 : m === 0 && L % 8 === 0) ? 'BLOCKED' : m === 0 && L % 6 === 2 ? 'BEHIND' : 'ON_TRACK',
           createdAt: a(-1),
         })),
         tickets: o[I].length,
@@ -4394,8 +4447,26 @@ Alex`,
         });
       return f === 'swan-get-sequence' ? { sequence: m[0] } : { total: i.length, sequences: m };
     }
+    const active = () => o[I].filter((ticket) => !ticket.closedAt && !ticket.snoozedUntil);
     if (f === 'agency-get-client-overview')
-      return { decisions: { agency: o[I].length, agencyTickets: o[I] } };
+      return { decisions: { agency: active().length, agencyTickets: active() } };
+    if (f === 'swan-get-ticket') return { tickets: o[I].filter((ticket) => L.ids.includes(ticket.id)) };
+    if (ticketWrites.has(f)) {
+      const ticket = o[I].find((item) => item.id === (L.id ?? L.ids?.[0]));
+      if (L.until) ticket.snoozedUntil = L.until;
+      else {
+        ticket.closedAt = a();
+        ticket.closedHow = L.note ? 'Dismissed' : 'Resolved';
+        ticket.closeNote = L.note ?? L.message;
+        for (const answer of L.answers ?? []) {
+          const ask = ticket.asks.find((item) => item.id === answer.askId);
+          ask.answer = { value: answerText(answer, ask) };
+        }
+      }
+      k.tickets = active().length;
+      k.dueAt = active()[0]?.dueAt ?? null;
+      return {};
+    }
     if (f === 'swan-search-tickets') {
       let p = o[I].filter((s) =>
         L.status === 'CLOSED' ? !!s.closedAt : !s.closedAt && !!s.snoozedUntil === L.snoozed,
@@ -4441,7 +4512,7 @@ function mcpMsg(t) {
   let u = new Error(r || o || a || 'Swan call failed');
   return ((u.code = a), u);
 }
-// All live calls pass through this boundary. The artifact has no write capability.
+// Reads and explicitly confirmed ticket actions use distinct allowlists.
 const SHARED_TOOLS = {
   'agency-get-overview': 'call-agency-read-tool',
   'agency-get-client-overview': 'call-agency-read-tool',
@@ -4469,8 +4540,12 @@ function wrongWorkspace() {
   });
 }
 
-async function Lc(tool, input = {}) {
-  if (!Live.on || !READ_TOOLS.has(tool)) throw Error('This artifact only reads Swan.');
+const confirmedTicket = Symbol('reviewed ticket');
+const ticketWrites = new Set(['swan-resolve-ticket', 'swan-snooze-ticket', 'swan-dismiss-ticket']);
+async function Lc(tool, input = {}, permission) {
+  const write = permission === confirmedTicket && AGENCY.ticketActions && ticketWrites.has(tool);
+  if (!Live.on || (!write && !READ_TOOLS.has(tool))) throw Error('Operation unavailable.');
+  const route = write ? 'call-tickets-write-tool' : SHARED_TOOLS[tool];
   if (!['agency-get-overview', 'agency-list-orgs'].includes(tool) && !input.orgId)
     throw Error('Missing workspace ID.');
   const session = Live.session;
@@ -4479,8 +4554,7 @@ async function Lc(tool, input = {}) {
   try {
     result = await Promise.race([
       // A shared tool needs arguments even for an empty first page.
-      Live.mcp.callTool(SRV, SHARED_TOOLS[tool] ?? tool,
-        SHARED_TOOLS[tool] ? { tool, arguments: input } : input),
+      Live.mcp.callTool(SRV, route ?? tool, route ? { tool, arguments: input } : input),
       new Promise((_, reject) => {
         timer = setTimeout(() => reject(Error('Swan took too long. Try refreshing.')), 45000);
       }),
@@ -4512,23 +4586,44 @@ async function Lbrief(t, a) {
   let r = await Lc('swan-get-briefing', { orgId: t });
   return ((Live.cache['b' + t] = { at: Date.now(), v: r }), r);
 }
-var LT = {
-  PLAN_INACTIVE: 4,
-  CREDITS_EMPTY: 0,
-  REPEATED_FAILURES: 0,
-  AGENT_BLOCKED: 0,
-  MY_DECISIONS: 1,
-  APPROVALS_WAITING: 1,
-  CREDITS_LOW: 1,
-};
+// Red means the client as a whole needs intervention. A single incident stays amber.
+// Compare affected agents with the whole roster, including those without a review.
+function widespread(affected, total) {
+  return Number.isInteger(affected) && Number.isInteger(total) &&
+    affected >= 2 && affected <= total && affected * 2 > total;
+}
+
+function clientIncident(client) {
+  const codes = client.attention ?? [];
+  const plan = client.subscription;
+  if (codes.includes('PLAN_INACTIVE') || /cancel|ended|expired|inactive|paused|unpaid/i.test(plan?.status))
+    return { tier: 4, reason: client.reasons?.PLAN_INACTIVE ?? 'Inactive plan' };
+  if (codes.includes('CREDITS_EMPTY') || (plan?.credits?.remaining != null && plan.credits.remaining <= 0))
+    return { tier: 0, reason: 'Out of credits', tab: 'Treasury' };
+
+  const blocked = client.reviews?.filter((review) => review?.status === 'BLOCKED').length ?? 0;
+  const total = client.__live ? client.agentCount : client.reviews?.length;
+  const failures = client.repeatedFailures;
+  if (widespread(blocked, total))
+    return { tier: 0, reason: blocked + ' of ' + total + ' agents blocked', tab: 'Barracks' };
+  if (widespread(failures, client.liveAutomations))
+    return { tier: 0, reason: failures + ' of ' + client.liveAutomations + ' automations failing repeatedly', tab: 'Barracks' };
+  if (blocked || codes.includes('AGENT_BLOCKED'))
+    return {
+      tier: 1,
+      reason: blocked ? (total > 1 ? blocked + ' of ' + total + ' agents' : plural(blocked, 'agent')) + ' blocked'
+        : client.reasons?.AGENT_BLOCKED ?? 'Agent blocked',
+      tab: 'Barracks',
+    };
+  if (failures > 0 || codes.includes('REPEATED_FAILURES'))
+    return { tier: 1, reason: client.reasons?.REPEATED_FAILURES ?? 'Repeated automation failures', tab: 'Barracks' };
+}
+
 function Lde(t) {
-  let a = t.attention ?? [];
-  if (a.includes('PLAN_INACTIVE')) return { tier: 4, reason: t.reasons?.PLAN_INACTIVE ?? 'Plan inactive' };
-  let o = a.find((code) => LT[code] === 0);
-  if (!o && t.reviews?.some((review) => review.status === 'BLOCKED'))
-    return { tier: 0, reason: 'Agent blocked' };
-  o ??= a[0];
-  if (o) return { tier: LT[o] ?? 1, reason: t.reasons?.[o] ?? o.toLowerCase().replaceAll('_', ' ') };
+  const incident = clientIncident(t);
+  if (incident) return incident;
+  const code = t.attention?.[0];
+  if (code) return { tier: 1, reason: t.reasons?.[code] ?? code.toLowerCase().replaceAll('_', ' ') };
   if (t.__err) return { tier: 3, reason: t.__err };
   if (t.unknown?.length) return { tier: 3, reason: 'Couldn’t check ' + t.unknown.join(', ') };
   let r = t.reviews?.filter((u) => u.status === 'BEHIND').length;
@@ -4573,6 +4668,7 @@ function Lrow(t) {
     teamTickets: t.decisions?.teamOpen ?? t.decisions?.team ?? null,
     dueAt: t.decisions?.nextDueAt ?? null,
     reviews: o ? u : [],
+    agentCount: o?.total ?? (o?.byStatus && o.noReview != null ? u.length : null),
     __err: o ? void 0 : 'Agents couldn\u2019t be checked',
     onDuty: o?.onDuty,
     topBlocker: o?.topBlocker ?? null,
@@ -4862,9 +4958,11 @@ function nt(t, coast = false) {
           [94, 55],
         ],
       ];
+    const critical = clientIncident(t)?.tier === 0;
     c.forEach((s, i) => {
       let [m, h] = p[Math.min(3, c.length - 1)][i];
-      I(m, h, i ? 10 + u(5) : 16, Oa[s?.status ?? 'NOT_STARTED'], !i);
+      const status = !critical && s?.status === 'BLOCKED' ? 'BEHIND' : s?.status;
+      I(m, h, i ? 10 + u(5) : 16, Oa[status] ?? Oa.NOT_STARTED, !i);
     });
   }
   for (let c = 0; c < 4; c++) L(c % 2 ? 94 + u(4) : 29 + u(4), 55 + c * 2, c < 2 ? 0 : k);
@@ -4897,45 +4995,25 @@ var J = (t) =>
   ae = (t) =>
     new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).replace(' ', '\xA0'),
   ue = ['Blocked', 'Behind', 'On track', 'Unreviewed', 'Inactive'];
+const portfolioLabels = ['Critical', 'Needs attention', 'On track', 'Unreviewed', 'Inactive'];
 function de(t, a) {
   if (t.__live) return Lde(t);
-  let o = t.subscription,
-    r = t.reviews?.filter((d) => d?.status === 'BLOCKED').length,
-    u = t.reviews?.filter((d) => d?.status === 'BEHIND').length,
-    l = t.tickets ? t.tickets + ' open ' + (t.tickets === 1 ? 'ticket' : 'tickets') : '';
-  return !o || /cancel|ended|expired|inactive|paused|unpaid/i.test(o.status)
-    ? { tier: 4, reason: 'Inactive plan' }
-    : o.credits.remaining === 0 && t.liveAutomations
-      ? { tier: 0, reason: 'Out of credits' }
-      : t.repeatedFailures
-        ? {
-            tier: 0,
-            reason:
-              t.repeatedFailures +
-              (t.repeatedFailures === 1 ? ' automation' : ' automations') +
-              ' failing repeatedly',
-          }
-        : r
-          ? { tier: 0, reason: r + ' ' + (r === 1 ? 'agent' : 'agents') + ' blocked' }
-          : l
-            ? { tier: 1, reason: l }
-            : u
-              ? { tier: 1, reason: u + ' ' + (u === 1 ? 'agent' : 'agents') + ' behind' }
-              : o.credits.remaining <= o.credits.total * 0.1
-                ? { tier: 1, reason: 'Low credits' }
-                : t.liveAutomations
-                  ? t.__err
-                    ? { tier: 3, reason: 'Agents unavailable' }
-                    : t.reviews
-                      ? !t.reviews.length || t.reviews.some((d) => !d || d.status === 'NOT_STARTED')
-                        ? { tier: 3, reason: 'Awaiting review' }
-                        : t.reviews.some((d) => d && Date.parse(a) - Date.parse(d.createdAt) > 7 * 864e5)
-                          ? { tier: 3, reason: 'Review over 7 days old' }
-                          : { tier: 2, reason: 'On track' }
-                      : t.__pending
-                        ? { tier: 3, reason: 'Checking agents\u2026' }
-                        : { tier: 3, reason: 'No workspace access' }
-                  : { tier: 1, reason: 'No live automations' };
+  const plan = t.subscription;
+  if (!plan) return { tier: 4, reason: 'Inactive plan' };
+  const incident = clientIncident(t);
+  if (incident) return incident;
+  const behind = t.reviews?.filter((agent) => agent?.status === 'BEHIND').length;
+  if (t.tickets) return { tier: 1, reason: plural(t.tickets, 'open ticket'), tab: 'Town Hall' };
+  if (behind) return { tier: 1, reason: plural(behind, 'agent') + ' behind', tab: 'Barracks' };
+  if (plan.credits.remaining <= plan.credits.total * 0.1) return { tier: 1, reason: 'Low credits', tab: 'Treasury' };
+  if (!t.liveAutomations) return { tier: 1, reason: 'No live automations' };
+  if (t.__err) return { tier: 3, reason: 'Agents unavailable' };
+  if (!t.reviews) return { tier: 3, reason: t.__pending ? 'Checking agents…' : 'No workspace access' };
+  if (!t.reviews.length || t.reviews.some((agent) => !agent || agent.status === 'NOT_STARTED'))
+    return { tier: 3, reason: 'Awaiting review' };
+  if (t.reviews.some((agent) => Date.parse(a) - Date.parse(agent.createdAt) > 7 * 864e5))
+    return { tier: 3, reason: 'Review over 7 days old' };
+  return { tier: 2, reason: 'On track' };
 }
 var Ga = [
     'Positive replies \xB7 30d',
@@ -4991,7 +5069,7 @@ var Br = Ea(),
   Rr = nt(),
   Zo = za();
 function jo({ client: t }) {
-  let a = Ne(() => (t ? nt(t) : Rr), [t?.orgId, t?.reviews?.map((o) => o?.status).join()]);
+  let a = Ne(() => (t ? nt(t) : Rr), [t?.orgId, t && clientIncident(t)?.tier, t?.reviews?.map((o) => o?.status).join()]);
   return e('img', { class: 'terrain', src: a, draggable: !1, alt: '' });
 }
 function Tr({ storm: t }) {
@@ -5376,7 +5454,7 @@ function TownSea({ id, pan, zoom, still }) {
 }
 
 function issueTab(client, reason) {
-  const code = client.attention?.find((key) => LT[key] === 0) ?? client.attention?.[0];
+  const code = client.attention?.[0];
   if (code === 'REPEATED_FAILURES' || code === 'AGENT_BLOCKED' || /agent/i.test(reason)) return 'Barracks';
   if (code === 'CREDITS_LOW' || code === 'CREDITS_EMPTY' || /credit/i.test(reason)) return 'Treasury';
   if (code === 'APPROVALS_WAITING' || /approval/i.test(reason)) return 'Harbor';
@@ -5479,7 +5557,7 @@ function expiresIn(ticket) {
 // The one line that says what a ticket wants: the action waiting, or Swan's suggestion.
 function ticketNext(ticket) {
   const open = (ticket.asks ?? []).filter((ask) => !ask.answer);
-  const tools = open.filter((ask) => ask.kind === 'approve').flatMap((ask) => ask.tools);
+  const tools = open.filter((ask) => ask.kind === 'approve').flatMap((ask) => ask.tools ?? []);
   if (tools.length)
     return `To approve: ${tools[0].label || tools[0].tool}${tools.length > 1 ? ` and ${tools.length - 1} more` : ''}`;
   const suggested = open.flatMap((ask) => ask.options ?? []).find((option) => option.suggested);
@@ -5522,7 +5600,7 @@ function TicketRow({ ticket, open, rich, person = true }) {
 
 // The Town Hall is for the person running the agency. "To do" is the agency's own work. The other
 // tabs show who is holding what, so a client's team is followed up with and not done for.
-function TownHall({ client, info, go }) {
+function TownHall({ client, info, go, notify, refresh }) {
   const [tab, setTab] = q('To do');
   const [person, setPerson] = q();
   const [ticket, setTicket] = q();
@@ -5536,7 +5614,15 @@ function TownHall({ client, info, go }) {
     const ours = (tab === 'To do' || tab === 'Open') &&
       info.tickets.data?.tickets.some(({ id }) => id === ticket.id);
     const back = () => open(undefined);
-    return e(TheirTicket, { ticket, back, client, ours, from: person?.name }, ticket.id);
+    const complete = (message) => {
+      back();
+      setPerson(undefined);
+      setTab('To do');
+      harborCache.clear();
+      notify(message);
+      refresh();
+    };
+    return e(TheirTicket, { ticket, back, client, ours, from: person?.name, complete }, ticket.id);
   }
   if (person) return e(PersonTickets, { client, person, tab, open, back: () => move(setPerson)(undefined) });
   return e(V, {
@@ -5866,21 +5952,260 @@ function PersonTickets({ client, person, tab, open, back }) {
 }
 
 // Only the selected summary needs a full ticket read. Never show another ticket's contents.
-function TheirTicket({ ticket: given, back, client, ours, from }) {
+async function readTicket(orgId, id) {
+  const result = await Q('swan-get-ticket', { orgId, ids: [id] });
+  const ticket = result.tickets?.find((item) => item.id === id);
+  if (!ticket) throw Error('This ticket is no longer available.');
+  if (ticket.orgId && ticket.orgId !== orgId) throw wrongWorkspace();
+  return ticket;
+}
+
+// Compare what the operator reviewed, including every staged tool input.
+function ticketSnapshot(ticket) {
+  const { id, title, text, asks, dueAt, expiresAt, assignee } = ticket;
+  return JSON.stringify([id, title, text, asks, dueAt, expiresAt, assignee?.email, assignee?.id]);
+}
+
+const pendingTickets = new Set();
+async function submitTicket(orgId, ticket, change, current) {
+  const { id } = ticket;
+  const key = JSON.stringify([orgId, id]);
+  if (pendingTickets.has(key)) throw Error('An update is already in progress.');
+  pendingTickets.add(key);
+  let submitted = false;
+  let warning = '';
+  try {
+    const [overview, detail] = await Promise.all([
+      Q('agency-get-client-overview', { orgId }), readTicket(orgId, id),
+    ]);
+    const row = agencyDecisions(overview.decisions).data?.tickets.find((item) => item.id === id);
+    const owner = ticket.assignee?.email;
+    if (!row || !owner || row.assignee?.email !== owner || (row.orgId && row.orgId !== orgId) ||
+        detail.closedAt || (detail.status && detail.status !== 'OPEN') || detail.snoozedUntil ||
+        (detail.expiresAt && !(Date.parse(detail.expiresAt) > Date.now())) ||
+        ticketSnapshot({ ...row, ...detail }) !== ticketSnapshot(ticket))
+      throw Error('The ticket changed or is no longer assigned to your agency. Refresh before continuing.');
+    if (change.until && Date.parse(change.until) <= Date.now()) throw Error('The snooze time has passed.');
+    if (change.until && detail.expiresAt && Date.parse(change.until) >= Date.parse(detail.expiresAt))
+      throw Error('This ticket expires before that reminder. Choose a shorter snooze.');
+    if (!current()) throw Error('The workspace changed.');
+    const input = { ...change, orgId };
+    const tool = change.until ? 'swan-snooze-ticket' : change.note ? 'swan-dismiss-ticket' : 'swan-resolve-ticket';
+    if (!AGENCY.ticketActions || (change.note
+      ? change.ids?.length !== 1 || change.ids[0] !== id
+      : change.id !== id)) throw Error('Check the selected ticket.');
+    submitted = true;
+    const result = Live.on ? await Lc(tool, input, confirmedTicket) : it.run(tool, input);
+    warning = [result.warning, result.warnings].flat().filter(Boolean).join(' ');
+    if (result.error || result.success === false) throw Error('Update failed.');
+    if (!current()) return;
+    const after = await readTicket(orgId, id);
+    if (change.until ? Date.parse(after.snoozedUntil) !== Date.parse(change.until)
+        : !after.closedAt && after.status !== 'CLOSED') throw Error('Status not confirmed.');
+    return [change.until ? 'Ticket snoozed.' : change.note ? 'Ticket dismissed.' : 'Ticket resolved.', warning]
+      .filter(Boolean).join(' ');
+  } catch (error) {
+    if (!submitted) throw error;
+    throw Error('Couldn’t verify the update. Check the ticket in Swan before trying again. ' + warning);
+  } finally {
+    pendingTickets.delete(key);
+  }
+}
+
+function answerText(answer, ask) {
+  if (answer.tools) return answer.tools.map(({ id, approved }) =>
+    (approved ? 'Approve ' : 'Reject ') + (ask.tools.find((tool) => tool.id === id).label || id)).join(', ');
+  return answer.done === true ? 'Done' : answer.done ? 'Not done — ' + answer.done : answer.option ?? answer.answer;
+}
+
+function ticketAnswer(ask, value) {
+  const base = { askId: ask.id, kind: ask.kind };
+  if (ask.kind === 'approve') {
+    const tools = ask.tools.map(({ id }, index) => ({ id, approved: value?.[index] }));
+    return tools.every((tool) => typeof tool.approved === 'boolean') && { ...base, tools };
+  }
+  if (ask.kind === 'do' && value === true) return { ...base, done: true };
+  if (!value?.trim()) return;
+  if (ask.kind === 'decide') return { ...base, option: value };
+  if (ask.kind === 'do') return { ...base, done: value.trim() };
+  return { ...base, answer: value.trim() };
+}
+
+function TicketChoice({ label, selected, choose, detail, suggested }) {
+  return e('button', {
+    class: 'ticketChoice', 'aria-pressed': selected, onClick: choose,
+    children: [
+      e('span', { children: [
+        label, suggested && e('small', { children: 'Suggested' }),
+        detail && e('span', { children: detail }),
+      ] }),
+    ],
+  });
+}
+
+function textAnswer(label, value, set) {
+  return e('textarea', {
+    'aria-label': label, placeholder: label, value: value ?? '', rows: 3,
+    onInput: (event) => set(event.currentTarget.value),
+  });
+}
+
+function StagedAction({ tool, value, set }) {
+  const fields = Object.entries(tool.input ?? {});
+  return e('div', {
+    class: 'staged',
+    children: [
+      e('strong', { children: tool.label || tool.tool }),
+      e('small', { children: tool.tool }),
+      fields.length ? e('dl', {
+        children: fields.map(([key, value]) => [
+          e('dt', { children: key }),
+          e('dd', { children: typeof value === 'string' ? value : JSON.stringify(value, null, 2) }),
+        ]),
+      }) : e('p', { children: 'No staged input. Review this permission in Swan to approve it.' }),
+      set ? e('div', { class: 'ticketPair', children: [
+        !!fields.length && e(TicketChoice, { label: 'Approve', selected: value === true, choose: () => set(true) }),
+        e(TicketChoice, { label: 'Reject', selected: value === false, choose: () => set(false) }),
+      ] }) : e('strong', { children: value ? 'Approve as shown' : 'Reject' }),
+    ],
+  });
+}
+
+function AskEditor({ ask, value, set, answer }) {
+  const question = ask.instruction || ask.question;
+  const choose = (label, next, props) =>
+    e(TicketChoice, { label, selected: value === next, choose: () => set(next), ...props });
+  return e('div', {
+    class: 'request',
+    children: [
+      question && e('p', { class: 'question', children: inlineNote(question) }),
+      ask.kind === 'approve' ? ask.tools.map((tool, i) => e(StagedAction, {
+        tool, value: value?.[i],
+        set: !answer && ((decision) => set({ ...value, [i]: decision })),
+      }, tool.id))
+        : answer ? e('p', { class: 'ticketResponse', children: answerText(answer, ask) })
+        : ask.kind === 'decide' && ask.options?.length
+          ? ask.options.map((item) => choose(item.label, item.label, { detail: item.detail, suggested: item.suggested }))
+        : ask.kind === 'do' ? [
+            e('div', { class: 'ticketPair', children: [
+              choose('Done', true), choose('Not done', '', { selected: typeof value === 'string' }),
+            ] }),
+            typeof value === 'string' && textAnswer('What prevented you from completing it?', value, set),
+          ]
+        : textAnswer('Your answer', value, set),
+    ],
+  });
+}
+
+function snoozeLabel(until) {
+  return new Date(until).toLocaleString(undefined, {
+    weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short',
+  });
+}
+
+function TicketActions({ client, ticket, complete }) {
+  const [mode, setMode] = q('Resolve');
+  const [values, setValues] = q({});
+  const [message, setMessage] = q('');
+  const [note, setNote] = q('');
+  const [until, setUntil] = q('');
+  const [review, setReview] = q(null);
+  const [busy, setBusy] = q(false);
+  const [error, setError] = q('');
+  const mounted = _e(true);
+  const heading = _e(null);
+  const session = Live.session;
+  Ha(() => () => { mounted.current = false; }, []);
+  Ha(() => {
+    if (review || mode !== 'Resolve') heading.current?.focus();
+  }, [review, mode]);
+
+  const slots = Ne(() => [0.5, 2, 24, 168].map((hours) =>
+    new Date(Math.ceil(Date.now() / 1800000 + hours * 2) * 1800000).toISOString())
+    .filter((time) => !ticket.expiresAt || Date.parse(time) < Date.parse(ticket.expiresAt)), [mode, ticket.expiresAt]);
+  const asks = (ticket.asks ?? []).filter((ask) => !ask.answer);
+  const supported = asks.every((ask) => ask.id && (
+    ['ask', 'do', 'decide'].includes(ask.kind) ||
+    (ask.kind === 'approve' && ask.tools?.length && ask.tools.every((tool) => tool.id && tool.tool))
+  ));
+  const answers = supported && asks.map((ask, i) => ticketAnswer(ask, values[i]));
+  const { id } = ticket;
+  const change = mode === 'Snooze' ? until && { id, until }
+    : mode === 'Dismiss' ? note.trim() && { ids: [id], note: note.trim() }
+    : asks.length ? answers && answers.every(Boolean) && { id, answers }
+    : message.trim() && { id, message: message.trim() };
+  const submit = async () => {
+    if (busy || !review) return;
+    const current = () => mounted.current && Live.session === session;
+    setBusy(true);
+    try {
+      const result = await submitTicket(client.orgId, ticket, review, current);
+      if (current()) complete((Live.on ? '' : 'Demo · ') + result);
+    } catch (failure) {
+      if (current()) { setBusy(false); setError(failure.message); }
+    }
+  };
+  const askList = supported && asks.map((ask, i) => e(AskEditor, {
+    ask, value: values[i], set: (value) => setValues({ ...values, [i]: value }), answer: review?.answers?.[i],
+  }, ask.id));
+  const preview = review && [
+    e('p', { children: [e('strong', { children: client.name }), ' · ', client.domain || client.orgId] }),
+    mode === 'Snooze' ? e('p', { class: 'ticketResponse', children: 'Until ' + snoozeLabel(review.until) })
+      : review.answers ? askList : e('p', { class: 'ticketResponse', children: review.note ?? review.message }),
+    e('p', { class: 'ticketEffect', children:
+      mode === 'Snooze' ? 'Hide this ticket from To do until it returns.'
+        : mode === 'Dismiss' ? 'Close this ticket without resuming the run. The note stays on the ticket.'
+        : 'Close this ticket and resume the run. Approved actions, including sends, may happen immediately.',
+    }),
+    !Live.on && e('small', { children: 'Demo only. Nothing will be sent to Swan.' }),
+  ];
+  return e('section', {
+    class: 'decision ticketEditor',
+    children: [
+      e('h2', { tabIndex: -1, ref: heading, children: review ? mode + ' this ticket?'
+        : mode === 'Snooze' ? 'Snooze until' : mode === 'Dismiss' ? 'Dismiss ticket'
+        : asks.length > 1 ? 'Requests' : asks.length ? 'Request' : 'Reply to the run' }),
+      !review && mode === 'Resolve' && (ticket.asks ?? []).filter((ask) => ask.answer)
+        .map((ask) => e(Decision, { ask }, ask.id)),
+      preview || (mode === 'Snooze' ? slots.map((time) => e(TicketChoice, {
+        label: snoozeLabel(time), selected: time === until, choose: () => setUntil(time),
+      }, time))
+        : mode === 'Dismiss' ? textAnswer('Why is this ticket no longer needed?', note, setNote)
+        : !supported ? [
+            asks.map((ask) => e(Decision, { ask }, ask.id)),
+            e('p', { children: 'Open this request in Swan or use the prompt below to answer.' }),
+          ]
+        : asks.length ? askList : textAnswer('Message for the run', message, setMessage)),
+      error ? e('p', { role: 'alert', children: error }) : [
+        (supported || mode !== 'Resolve') && e('button', {
+          class: 'action full', disabled: !change || busy,
+          onClick: review ? submit : () => setReview(change),
+          children: busy ? 'Checking ticket…' : review ? 'Yes, ' + mode.toLowerCase() + ' ticket'
+            : mode === 'Resolve' ? 'Review answer' : 'Review ' + mode.toLowerCase(),
+        }),
+        !busy && e('div', { class: 'ticketPair', children: review || mode !== 'Resolve'
+          ? e('button', { class: 'outline', onClick: () => review ? setReview(null) : setMode('Resolve'),
+              children: review ? 'Back to edit' : 'Cancel' })
+          : (slots.length ? ['Snooze', 'Dismiss'] : ['Dismiss']).map((label) => e('button', {
+              class: 'outline', onClick: () => { setUntil(''); setMode(label); }, children: label,
+            }, label)),
+        }),
+      ],
+      Live.on && (!review || error) && e(CopyPrompt, {
+        label: 'Copy prompt for Claude', prompt: PROMPTS.answer(client, ticket),
+      }),
+    ],
+  });
+}
+
+function TheirTicket({ ticket: given, back, client, ours, from, complete }) {
   const [read, setRead] = q({});
   const [attempt, setAttempt] = q(0);
-  const short = Live.on && !given.text && !given.asks?.length;
+  const short = Live.on && (ours || (!given.text && !given.asks?.length));
   he(() => {
     if (!short) return;
     let current = true;
-    const load = async () => {
-      const result = await Q('swan-get-ticket', { orgId: client.orgId, ids: [given.id] });
-      const ticket = result.tickets?.find((item) => item.id === given.id);
-      if (!ticket) throw Error('This ticket is no longer available.');
-      if (ticket.orgId && ticket.orgId !== client.orgId) throw wrongWorkspace();
-      return ticket;
-    };
-    Or(load()).then((result) => current && setRead(result));
+    Or(readTicket(client.orgId, given.id)).then((result) => current && setRead(result));
     return () => { current = false; };
   }, [client.orgId, given.id, short, attempt]);
 
@@ -5891,14 +6216,16 @@ function TheirTicket({ ticket: given, back, client, ours, from }) {
   const changed = given.assignee?.email && assignee?.email !== given.assignee.email;
   const expired = ticket.expiresAt && Date.parse(ticket.expiresAt) <= Date.now();
   const closed = !!closedAt || ticket.status === 'CLOSED';
-  const canAnswer = ours && !pending && !closed && !changed && !expired && !ticket.snoozedUntil;
+  const canAnswer = ours && !pending && !closed && !changed && !expired && !ticket.snoozedUntil &&
+    (!ticket.status || ticket.status === 'OPEN') && (!ticket.orgId || ticket.orgId === client.orgId);
   const timing = closed ? (closedAt ? 'Closed ' + ae(closedAt) : 'Closed')
     : ticket.snoozedUntil ? 'Snoozed' : expired ? 'Expired' : expiresIn(ticket);
   const soon = !closed && !ticket.snoozedUntil && (overdue(ticket) || Date.parse(ticket.expiresAt) - Date.now() < DAY);
   const blocks = noteBlocks(text);
   const intro = asks.length && blocks[0]?.type === 'p' && blocks[0].text.length <= 420
     ? blocks.shift() : null;
-  const action = canAnswer && e(CopyPrompt, {
+  const interactive = canAnswer && AGENCY.ticketActions && !!assignee?.email;
+  const action = interactive ? e(TicketActions, { client, ticket, complete }) : canAnswer && e(CopyPrompt, {
     prompt: PROMPTS.answer(client, ticket),
     label: 'Copy prompt to answer it',
     primary: true,
@@ -5926,7 +6253,7 @@ function TheirTicket({ ticket: given, back, client, ours, from }) {
         : e(Loading, { label: 'Reading ticket…' })),
       changed && e('p', { role: 'status', children: 'The assignee changed. Refresh before responding.' }),
       intro && e(Note, { blocks: [intro] }),
-      !!asks.length && e('section', {
+      !!asks.length && !interactive && e('section', {
         class: 'decision',
         children: [
           e('h2', { children: closed ? 'Decision record' : asks.length === 1 ? 'Request' : 'Requests' }),
@@ -6573,7 +6900,7 @@ function Jo({ clients, matches, asOf, select, harbor, hq, delivery, agencyName, 
             const label = c
               ? c.name +
                 ', ' +
-                ue[tier] +
+                portfolioLabels[tier] +
                 ', ' +
                 reason +
                 ', ' +
@@ -7526,7 +7853,7 @@ const PROMPTS = {
       client,
       `Help me answer a Swan ticket for the selected client.`,
       [
-        `Read it with swan-get-ticket (id ${JSON.stringify(ticket.id)}) and whatever it refers to.`,
+        `Read it with swan-get-ticket (ids ${JSON.stringify([ticket.id])}) and whatever it refers to.`,
         'Explain in a few lines what it is about, what I’m being asked and what each choice leads to. Recommend one.',
         'Recheck agency-get-client-overview and confirm the ticket ID is still listed in decisions.agencyTickets. Stop if it is missing, snoozed, expired, closed or reassigned. Show the exact answer and its effects. Wait for explicit approval, recheck the ticket and stop if anything changed before resolving it.',
       ],
@@ -7813,7 +8140,7 @@ async function assembleClient(org) {
     name: org.name,
     domain: org.domain,
     plan: plan && { ...plan, label: plan.planLabel ?? plan.plan, billing: org.billing },
-    automations: { enabled: org.liveAutomations, failedRuns7d: org.failedRunsLast7Days },
+    automations: { enabled: org.liveAutomations, failedRuns7d: org.failedRunsLast7Days, repeatedFailures: org.repeatedFailures },
     attention: [],
     reasons: {},
     unknown: [],
@@ -10528,7 +10855,7 @@ function dr({
         e(Barracks, { client: t, info: S, agent: C, dock: x, go: r, library: g, revision: a.checkedAt }),
       u === 'Town Hall' &&
         t.reviews &&
-        e(TownHall, { go: r, info: S, client: t }),
+        e(TownHall, { go: r, info: S, client: t, notify: l, refresh: d }),
       t.reviews &&
         u === 'Barracks' &&
         !p &&
@@ -11496,7 +11823,7 @@ function Vr({ snapshot: t }) {
                                         },
                                         children: [
                                           e('i', { class: 'dot' }),
-                                          ue[A],
+                                          portfolioLabels[A],
                                           ' ',
                                           e('b', { children: B }),
                                         ],
@@ -11532,7 +11859,7 @@ function Vr({ snapshot: t }) {
                                     class: 'entry tier' + z(A).tier,
                                     onPointerEnter: () => chart.current.highlight?.(A.orgId),
                                     onPointerLeave: () => chart.current.highlight?.(null),
-                                    onClick: () => Y(A, issueTab(A, z(A).reason)),
+                                    onClick: () => Y(A, z(A).tab ?? issueTab(A, z(A).reason)),
                                     children: [
                                       e(jo, { client: A }),
                                       e('div', {

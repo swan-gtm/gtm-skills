@@ -1,25 +1,27 @@
 # Install Swan Agency
 
-**Version 1.1.0 · 2026-12-27**
+**Version 1.2.0 · 2026-12-27**
 
 Paste this into Claude after the release is on the public main branch.
 
-> Install Swan Agency as a private interactive artifact. Read https://raw.githubusercontent.com/swan-gtm/gtm-skills/main/skills/ido-goldberg/swan-agency/references/install.md and follow its Install section. Use my Swan connector for read-only access. Keep all client data out of the source.
+> Install Swan Agency as a private interactive artifact. Read https://raw.githubusercontent.com/swan-gtm/gtm-skills/main/skills/ido-goldberg/swan-agency/references/install.md and follow its Install section. Use my Swan connector and ask before enabling ticket actions. Keep all client data out of the source.
 
 For a local review, attach this guide and [swan-agency.html](swan-agency.html) together and paste this instead.
 
-> Install the attached Swan Agency HTML as a private interactive artifact. Follow the attached install.md using the attached files only. Connect my Swan account with the listed read-only tools. If live access is unavailable, tell me why and offer the demo.
+> Install the attached Swan Agency HTML as a private interactive artifact. Follow the attached install.md using the attached files only. Connect my Swan account with the listed reads and ask before enabling ticket actions. If live access is unavailable, tell me why and offer the demo.
 
 ## Install
 
 1. **Check the host.** Use Claude web or desktop with artifact creation and [connected apps in artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them) enabled. For [Claude Code](https://code.claude.com/docs/en/artifacts#pull-live-data-with-mcp-connectors), use a connector on the viewer’s Claude account. A local-only server cannot supply the published artifact. Never ask for a token.
 2. **Get the source.** Use the attached pair or the installed skill’s sibling HTML when available. For a public install, download [the raw HTML](https://raw.githubusercontent.com/swan-gtm/gtm-skills/main/skills/ido-goldberg/swan-agency/references/swan-agency.html) as a file using code execution. Never reconstruct it from a chat preview. Check it starts with a doctype, ends in `</html>` and the settings version matches this guide. If unavailable or truncated, request the complete file. Do not build a substitute.
 3. **Identify the connector.** Use the exact Swan connector name shown by Claude. If several match, ask which to use. If missing, ask the user to connect Swan in [Connectors](https://claude.ai/customize/connectors). Check for `call-agency-read-tool`. Call it with `{"tool":"agency-get-overview","arguments":{}}`. Always include `arguments`. For a client read, put `orgId` inside that object. If the overview operation is unavailable, the same shared tool can run `agency-list-orgs`. Town Hall uses `agency-get-client-overview` with `decisions.agency` and `decisions.agencyTickets`. If neither agency route exists or the user declines permission, explain the limitation and offer a demo. Never substitute a single workspace or try to work around a denied permission.
-4. **Prepare one file.** Copy the HTML byte for byte as `index.html`. The only configurable value is `connector` in the JSON inside `<script id="settings">`. The default is `Swan`. For a different name, serialize the name as a JSON string and escape every literal less-than character as `\u003c` before inserting it. Preserve the version, embedded licenses, font and saved catalog. No build, network assets or customer exports are needed.
-5. **Create the private artifact** titled **Swan Agency** with this file and the MCP capability below. Use the exact connector name for `server` too. Omit unavailable tools and report affected sections. Never add write tools, turn on live sharing or publish a public link. For a demo, omit the capability. If the host cannot create a connector-backed artifact, explain that limitation. An HTML preview alone runs the demo.
+4. **Prepare one file.** Copy the HTML byte for byte as `index.html`. Only change `ticketActions` and `connector` in the JSON inside `<script id="settings">`. The connector defaults to `Swan`. For a different name, serialize the name as a JSON string and escape every literal less-than character as `\u003c` before inserting it. Preserve the version, embedded licenses, font and saved catalog. No build, network assets or customer exports are needed.
+5. **Create the private artifact** titled **Swan Agency** with this file and the MCP capability below. Use the exact connector name for `server` too. Omit unavailable tools and report affected sections. Ask whether to enable ticket actions and explain that resolving can resume work and send approved messages. Without explicit permission or if the ticket read or write tool is unavailable, set `ticketActions` to `false` and omit `call-tickets-write-tool`. Never add other write tools, turn on live sharing or publish a public link. For a demo, omit the capability. If the host cannot create a connector-backed artifact, explain that limitation. An HTML preview alone runs the demo.
 6. **Verify.** Ask the viewer to open the artifact and review the connector permissions. Confirm **Live** with the expected agency and one known client. Refresh, open the client and check the visible agency count in Town Hall against the same viewer’s open assignments. Confirm **Portfolio → Copy prompt to check for updates** shows this version. Do not paste real records into the handoff. A **Demo** label means live setup is incomplete.
 
 ## Connector capability
+
+The declaration below includes optional ticket actions. The drawer uses `call-tickets-write-tool` only for `swan-resolve-ticket`, `swan-snooze-ticket` or `swan-dismiss-ticket`, one agency ticket per confirmation. It rechecks ownership and details, passes the client’s `orgId` inside `arguments`, then reads back the ticket to verify the change. Approvals can execute staged actions immediately. Never confirm a live change as an installation test. Use the fictional demo to try the buttons.
 
 Town Hall reads agency tickets directly from the client overview. Opening a summary loads the full ticket through `call-tickets-read-tool` with `swan-get-ticket`. The other ticket tabs request their lists on demand. `fs-shell` reads the agent catalog and, when the viewer selects Treasury’s **By whom** breakdown, agency member IDs for spending attribution. Record queries read KPI definitions and history. Only the viewer’s connector supplies live results. A copied prompt may propose a change in a separate chat. Review the prompt and explicitly approve the specific action there.
 
@@ -35,6 +37,7 @@ Town Hall reads agency tickets directly from the client overview. Opening a summ
           "call-org-knowledge-read-tool",
           "call-outreach-read-tool",
           "call-tickets-read-tool",
+          "call-tickets-write-tool",
           "fs-shell",
           "swan-get-outreach-analytics",
           "swan-get-sequence",
@@ -64,9 +67,13 @@ Town Hall reads agency tickets directly from the client overview. Opening a summ
 
 ## Release notes
 
+### 1.2.0 · 2026-12-27
+
+Adds one optional permission, `call-tickets-write-tool`, to the 12 reads. Review and confirm agency ticket answers, snoozes and dismissals in Town Hall. The map reserves red for exhausted credits or a majority of agents blocked or enabled automations repeatedly failing, with at least two affected.
+
 ### 1.1.0 · 2026-12-27
 
-Switch to the 12 connector permissions above. Replace the three direct agency reads, briefing, senders and usage with five shared read tools for agency, automations, outreach, org knowledge and tickets. Retain the seven direct tools shown above. Review the revised permissions before updating. Agent and ticket details now separate decisions, metrics and supporting evidence. Treasury includes tool calls and agent heartbeats.
+Switch to the 12 read permissions above. Replace the three direct agency reads, briefing, senders and usage with five shared read tools for agency, automations, outreach, org knowledge and tickets. Retain the seven direct tools shown above. Review the revised permissions before updating. Agent and ticket details now separate decisions, metrics and supporting evidence. Treasury includes tool calls and agent heartbeats.
 
 ### 1.0.0 · 2026-12-27
 
