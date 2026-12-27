@@ -3845,11 +3845,115 @@ main.book {
   .readingMeta { column-gap: 8px; }
 }
 </style>
+    <style id="agency-pages">
+@media (max-width: 1160px) {
+  header { gap: 5px; padding-inline: 12px; }
+  header nav { margin: 0; gap: 0; }
+  header nav button { padding-inline: 10px; }
+  header .reserve span { display: none; }
+}
+@media (max-width: 980px) {
+  :root { --nav: 102px; }
+  header { flex-wrap: wrap; gap: 0 6px; }
+  header .brand { font-size: 18px; }
+  header nav { order: 1; width: 100%; justify-content: center; }
+  header nav button { flex: 1; font-size: 14px; gap: 6px; padding: 8px 4px; }
+}
+@media (max-width: 490px) {
+  header { padding: 0 8px; gap: 0 3px; }
+  header .brand { font-size: 15px; }
+  header .brand svg { margin-right: 2px; }
+  header nav button { font-size: 13px; }
+  header nav button svg { display: none; }
+  header .switcher { max-width: 38vw; overflow: hidden; white-space: nowrap; }
+}
+.agencyPage { display: block; background: var(--bg); overflow-wrap: anywhere; }
+.agencyPage h1 { font-size: clamp(25px, 3vw, 32px); letter-spacing: -.9px; margin: 0; }
+.agencyPage :is(.inboxContent, .orgLayout) p { line-height: 1.55; margin: 6px 0 0; color: var(--soft); }
+.inboxPage.withTicket { display: grid; grid-template-columns: minmax(0,1fr) var(--rail); }
+.inboxBoard { overflow: auto; height: 100%; }
+.inboxContent { max-width: 1060px; margin: auto; padding: 42px 32px 70px; }
+.inboxFilters { display: grid; grid-template-columns: 1fr minmax(210px, 36%); gap: 12px; margin: 28px 0 16px; }
+.inboxFilters :is(input,select), .orgForm input { min-height: 44px; font-size: 15px; }
+.inboxStats, .incomplete, .inboxEmpty, .orgButtons { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.inboxStats { padding-bottom: 16px; font-size: 14px; color: var(--soft); }
+.inboxStats strong { color: var(--ink); }
+.inboxStats span:last-child:not(.pastDue) { margin-left: auto; }
+.incomplete { justify-content: space-between; margin-bottom: 16px; color: var(--warn); }
+.incomplete details { flex: 1; line-height: 1.65; }
+.inboxEmpty { padding: 40px 0; justify-content: center; }
+.agencyTicket {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) minmax(95px, 18%) 130px 10px;
+  gap: 16px;
+  align-items: center;
+  text-align: left;
+  white-space: normal;
+  width: 100%;
+  padding: 17px 12px;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 520;
+  line-height: 1.45;
+}
+.agencyTicket[aria-pressed=true] { background: var(--pale); box-shadow: inset 3px 0 var(--green); }
+.agencyTicket strong { display: block; font-size: 16px; font-weight: 650; }
+.agencyTicket small { color: var(--green); font-size: 13px; font-weight: 650; }
+.agencyTicket > span:last-child { color: var(--soft); font-size: 23px; }
+.agencyTicket > span:nth-last-child(2) { text-align: right; }
+.pastDue { color: var(--bad); }
+.inboxPage aside { padding-top: 18px; }
+@media (max-width: 1000px) {
+  .inboxPage.withTicket { display: block; }
+  .inboxPage.withTicket aside { width: min(100%, 450px); }
+}
+@media (max-width: 700px), (min-width: 1001px) and (max-width: 1190px) {
+  .inboxContent { padding: 22px 16px 40px; }
+  .inboxFilters { grid-template-columns: 1fr; margin-top: 18px; }
+  .agencyTicket { grid-template-columns: 42px 1fr auto; gap: 5px 10px; padding: 14px 4px; }
+  .agencyTicket > span:nth-child(2) { grid-column: 2 / 4; }
+  .agencyTicket .ticketOwner { grid-column: 2; }
+  .agencyTicket > span:last-child { display: none; }
+  .agencyTicket > span { font-size: 13px; }
+}
+.orgPage { overflow: auto; }
+.orgLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(240px, 1fr);
+  align-items: start;
+  gap: clamp(28px, 7vw, 90px);
+  max-width: 1020px;
+  padding: clamp(28px, 6vh, 68px) 36px;
+  margin: auto;
+}
+.orgForm { display: grid; gap: 19px; min-width: 0; line-height: 1.45; }
+.orgForm h1 + p { margin-top: -12px !important; }
+.orgForm > button { white-space: normal; }
+.orgForm h1:focus { outline: none; }
+.orgForm [role=alert] { color: var(--bad) !important; }
+.orgField { display: grid; gap: 6px; font-size: 14px; font-weight: 650; }
+.orgField input { font-weight: 450; }
+.orgBilling .ticketChoice { padding: 12px 14px; }
+.orgPreview { border: 1px solid var(--line); border-radius: 16px; padding-bottom: 24px; overflow: hidden; text-align: center; }
+.orgIsland { display: grid; place-items: center; height: 200px; background-color: #0868ac; image-rendering: pixelated; }
+.orgIsland .terrain { width: 190px; }
+.orgPreview h2 { font-size: 22px; margin: 20px 14px 0; }
+.orgPreview p { padding: 0 12px; }
+.orgPreview > strong { display: block; margin-top: 16px; color: var(--green); }
+.poolPreview { border-top: 1px solid var(--line); margin: 16px 16px 0; padding-top: 10px; line-height: 1.6; }
+@media (max-width: 700px) {
+  .orgLayout { display: flex; flex-direction: column; padding: 24px 16px 40px; }
+  .orgLayout > section { width: 100%; }
+  .orgIsland { height: 130px; }
+  .orgIsland .terrain { width: 140px; }
+}
+    </style>
   </head>
   <body>
     <div id="root"></div>
     <script id="settings">
-const AGENCY = Object.freeze({"connector":"Swan","version":"1.2.0","ticketActions":true});
+const AGENCY = Object.freeze({"connector":"Swan","version":"1.3.0","ticketActions":true,"orgCreation":true});
     </script>
     <script id="saved-library" type="application/json">
 {
@@ -4140,7 +4244,9 @@ function Ar(t) {
           asks: b,
           dueAt: k,
           createdAt: a(i === 'reply' ? -2 : -1),
-          assignee: { name: 'Alex', email: 'alex@example.com' },
+          assignee: i === 'reply' ? { name: 'Dana', email: 'dana@example.com' }
+            : L === 7 ? { name: 'Sam', email: 'sam@example.com' }
+            : { name: 'Alex', email: 'alex@example.com' },
         });
       o[I] =
         L === 0
@@ -4231,6 +4337,11 @@ function Ar(t) {
     let I = L.orgId,
       k = n[r[I]];
     if (f === 'agency-open-overview') return { ...g, checkedAt: a() };
+    if (k?.newDemo) {
+      if (f === 'swan-query-records') return { rows: [], truncated: false };
+      if (f === 'swan-search-sequences') return { sequences: [], total: 0 };
+      if (f === 'swan-get-org-senders') return { emailSenders: [], linkedinSenders: [] };
+    }
     if (f === 'swan-query-records') {
       if (r[I] % 6 === 1) throw new Error('Unknown SQL table "kpis"');
       if (r[I] % 6 === 4) return { rows: [{ id: 'unknown', unit: null }], truncated: !1 };
@@ -4475,7 +4586,28 @@ Alex`,
     }
     throw new Error('Unavailable in the demo');
   }
-  return { portfolio: g, run: C };
+  function createOrg({ name, domain, billing, credits = 0 }) {
+    const orgId = 'demo-' + t + '-' + n.length;
+    const managed = billing === 'AGENCY_MANAGED';
+    if (managed) {
+      g.pool.credits -= credits;
+      g.pool.freeSeats--;
+    }
+    const org = {
+      orgId, name, domain, billing, newDemo: true,
+      subscription: {
+        status: managed ? 'ACTIVE' : 'TRIALING',
+        credits: { remaining: credits, total: credits }, seats: { used: 0, total: 1 },
+      },
+      liveAutomations: 0, failedRunsLast7Days: 0, sentToday: 0,
+      reviews: [], tickets: 0, replies: { current: 0, previous: 0 },
+    };
+    r[orgId] = n.length;
+    o[orgId] = [];
+    n.push(org);
+    return { created: true, org };
+  }
+  return { portfolio: g, run: C, createOrg, isNew: (id) => !!n[r[id]]?.newDemo };
 }
 var it,
   SRV = AGENCY.connector,
@@ -4512,7 +4644,7 @@ function mcpMsg(t) {
   let u = new Error(r || o || a || 'Swan call failed');
   return ((u.code = a), u);
 }
-// Reads and explicitly confirmed ticket actions use distinct allowlists.
+// Keep reads separate from the two explicitly confirmed write paths.
 const SHARED_TOOLS = {
   'agency-get-overview': 'call-agency-read-tool',
   'agency-get-client-overview': 'call-agency-read-tool',
@@ -4540,13 +4672,15 @@ function wrongWorkspace() {
   });
 }
 
+const confirmedOrg = Symbol('reviewed new organization');
 const confirmedTicket = Symbol('reviewed ticket');
 const ticketWrites = new Set(['swan-resolve-ticket', 'swan-snooze-ticket', 'swan-dismiss-ticket']);
 async function Lc(tool, input = {}, permission) {
   const write = permission === confirmedTicket && AGENCY.ticketActions && ticketWrites.has(tool);
-  if (!Live.on || (!write && !READ_TOOLS.has(tool))) throw Error('Operation unavailable.');
-  const route = write ? 'call-tickets-write-tool' : SHARED_TOOLS[tool];
-  if (!['agency-get-overview', 'agency-list-orgs'].includes(tool) && !input.orgId)
+  const create = permission === confirmedOrg && AGENCY.orgCreation && tool === 'agency-create-org';
+  if (!Live.on || (!write && !create && !READ_TOOLS.has(tool))) throw Error('Operation unavailable.');
+  const route = create ? 'call-agency-write-tool' : write ? 'call-tickets-write-tool' : SHARED_TOOLS[tool];
+  if (!create && !['agency-get-overview', 'agency-list-orgs'].includes(tool) && !input.orgId)
     throw Error('Missing workspace ID.');
   const session = Live.session;
   let timer;
@@ -8293,7 +8427,7 @@ const readAnalytics = (client) =>
     : Promise.resolve(demoAnalytics(client));
 
 const readSenders = (orgId) =>
-  Live.on ? Q('swan-get-org-senders', { orgId }) : Promise.resolve(demoSenders());
+  Live.on || it.isNew(orgId) ? Q('swan-get-org-senders', { orgId }) : Promise.resolve(demoSenders());
 
 // A person, not an inbox: someone's email and LinkedIn are one row, because one person is behind.
 function sendersByPerson(approvals, senders) {
@@ -8878,7 +9012,7 @@ function demoSenders() {
   };
 }
 function demoAnalytics(client) {
-  const scale = Math.max(1, client.sentToday || 6);
+  const scale = client.newDemo ? 0 : Math.max(1, client.sentToday || 6);
   const sum = (reached, emails, messages) => ({
     peopleReached: reached * scale,
     emailsSent: emails * scale,
@@ -8901,10 +9035,10 @@ function demoAnalytics(client) {
       return {
         date: date.toISOString(),
         peopleReached: weekend ? 0 : Math.round(scale * (0.7 + 0.4 * Math.sin(i))),
-        replied: weekend ? 0 : i % 3,
+        replied: weekend || !scale ? 0 : i % 3,
       };
     }),
-    byCampaign: [
+    byCampaign: !scale ? [] : [
       [9, 150],
       [4, 96],
     ].map(([positiveOutcomes, contactedSequences], i) => ({
@@ -9872,6 +10006,9 @@ function SpendRow({ group, by, tone, share, width, ours }) {
 
 // Demo data: enough shape to show what the screen does.
 function demoUsage(client, agents, groupBy, from, to) {
+  if (client.newDemo) return { pricingVersion: 'demo', rows: [], totals: {
+    automationCredits: 0, conversationCredits: 0, credits: 0, runs: 0, conversations: 0,
+  } };
   const seed = [...client.orgId].reduce((total, letter) => total + letter.charCodeAt(0), 0);
   const days = from - to + 1;
   const wave = 1 + 0.35 * Math.sin(seed + from / 4) - (from >= SPEND_DAYS ? 0.15 : 0);
@@ -11435,11 +11572,311 @@ function cr(t) {
   });
 }
 var Gr = document.getElementById('root');
+// Fetch only when the operator opens Tickets. One client overview per workspace,
+// with bounded concurrency. Never infer assignment from a personal or team count.
+function AgencyInbox({ clients, notify, refresh }) {
+  const [reports, setReports] = q(new Map());
+  const [person, setPerson] = q('');
+  const [query, setQuery] = q('');
+  const [selected, select] = q(null);
+  const [retry, setRetry] = q(0);
+  // A verified change updates one row locally. Only re-scan on refresh or when client access changes.
+  const roster = JSON.stringify(clients.map(({ orgId, role }) => [orgId, role]).sort());
+  const back = () => select(null);
+  usePanel(!!selected, back);
+  he(() => {
+    let active = true;
+    setReports(new Map());
+    select(null);
+    readPages(clients, async (client) => {
+      if (!active) return;
+      const orgId = client.orgId;
+      let report;
+      try {
+        const overview = await Q('agency-get-client-overview', { orgId });
+        report = agencyDecisions(overview.decisions).data;
+        if (report?.tickets.some((ticket) => ticket.orgId && ticket.orgId !== orgId)) report = null;
+      } catch { report = null; }
+      if (active) setReports((prev) => new Map(prev).set(orgId, report));
+    });
+    return () => { active = false; };
+  }, [roster, retry]);
+
+  const loading = reports.size < clients.length;
+  const people = new Map();
+  const rows = [];
+  const partial = [];
+  for (const client of clients) {
+    const report = reports.get(client.orgId);
+    if (!report) {
+      if (reports.has(client.orgId)) partial.push(client.name + ' unavailable');
+      continue;
+    }
+    if (report.truncated) partial.push(client.name + ' · newest ' + report.tickets.length + ' of ' + report.count);
+    for (const ticket of report.tickets) {
+      const email = ticket.assignee?.email?.trim().toLowerCase() || '';
+      const name = personName(ticket.assignee);
+      if (email) {
+        const entry = people.get(email) ?? { name, count: 0 };
+        if (ticket.assignee.name?.trim()) entry.name = name;
+        people.set(email, { name: entry.name, count: entry.count + 1 });
+      }
+      rows.push({ client, ticket, email, name });
+    }
+  }
+  const term = query.trim().toLowerCase();
+  const visible = rows.filter(({ client, ticket, email, name }) =>
+    (!person || person === email) &&
+    [client.name, client.domain, ticket.title, email, name].join(' ').toLowerCase().includes(term));
+  const due = (row) => Date.parse(row.ticket.dueAt) || Infinity;
+  visible.sort((a, b) => due(a) - due(b) || Date.parse(b.ticket.createdAt) - Date.parse(a.ticket.createdAt));
+  const late = visible.filter(({ ticket }) => overdue(ticket)).length;
+  const options = [...people].sort((a, b) => a[1].name.localeCompare(b[1].name));
+  const complete = (message) => {
+    const { client, ticket } = selected;
+    back();
+    harborCache.clear();
+    // Remove the verified change even if the subsequent portfolio refresh fails.
+    setReports((prev) => {
+      const report = prev.get(client.orgId);
+      if (!report) return prev;
+      return new Map(prev).set(client.orgId, {
+        ...report, count: report.count - 1, tickets: report.tickets.filter((item) => item.id !== ticket.id),
+      });
+    });
+    notify(message);
+    if (reports.get(client.orgId)?.truncated) setRetry((n) => n + 1);
+    refresh();
+  };
+  return e('main', {
+    class: 'agencyPage inboxPage' + (selected ? ' withTicket' : ''),
+    children: [
+      e('div', { class: 'board inboxBoard', children: e('div', {
+        class: 'inboxContent',
+        children: [
+          e('h1', { children: 'Agency tickets' }),
+          e('p', { children: 'Open work assigned to your agency across all clients, earliest due first.' }),
+          e('div', { class: 'inboxFilters', children: [
+            e('input', { type: 'search', value: query, placeholder: 'Search tickets, clients or people',
+              'aria-label': 'Search agency tickets', onInput: (event) => setQuery(event.currentTarget.value) }),
+            e('select', { value: person, 'aria-label': 'Filter by assignee',
+              onChange: (event) => setPerson(event.currentTarget.value),
+              children: [
+                e('option', { value: '', children: 'All assignees' }),
+                person && !people.has(person) && e('option', { value: person, children: person + ' (0)' }),
+                options.map(([email, { name, count }]) => e('option', {
+                  value: email, children: name + (name.toLowerCase() === email ? '' : ' · ' + email) + ' (' + count + ')',
+                }, email)),
+              ],
+            }),
+          ] }),
+          e('div', { class: 'inboxStats', role: 'status', children: [
+            e('strong', { children: plural(visible.length, 'ticket') }),
+            !!late && e('span', { class: 'pastDue', children: late + ' overdue' }),
+            e('span', { children: loading ? 'Checking ' + reports.size + ' of ' + clients.length + ' clients…'
+              : plural(clients.length, 'client') + ' checked' }),
+          ] }),
+          !!partial.length && e('div', { class: 'incomplete', children: [
+            e('details', { children: [
+              e('summary', { children: 'Incomplete results for ' + plural(partial.length, 'client') }),
+              partial.map((note) => e('div', { children: note })),
+            ] }),
+            e('button', { class: 'outline', disabled: loading, onClick: () => setRetry((n) => n + 1), children: 'Retry' }),
+          ] }),
+          !loading && !visible.length && e('div', { class: 'inboxEmpty', children: [
+            e('strong', { children: person || term ? 'No matching tickets' :
+              partial.length ? 'No tickets in the available results' : 'No open agency tickets' }),
+            (person || term) && e('button', { class: 'outline', onClick: () => { setQuery(''); setPerson(''); },
+              children: 'Clear filters' }),
+          ] }),
+          visible.map(({ client, ticket, name }) => {
+            const key = JSON.stringify([client.orgId, ticket.id]);
+            const late = overdue(ticket);
+            return e('button', {
+              class: 'agencyTicket', 'aria-pressed': key === selected?.key,
+              onClick: () => { select({ client, ticket, key }); panelTop(); },
+              children: [
+                e(jo, { client }),
+                e('span', { children: [
+                  e('small', { children: client.name }),
+                  e('strong', { children: ticket.title || 'Untitled ticket' }),
+                ] }),
+                e('span', { class: 'ticketOwner', title: ticket.assignee?.email, children: name }),
+                e('span', { class: late ? 'pastDue' : '', title: ticket.dueAt && new Date(ticket.dueAt).toLocaleString(),
+                  children: ticket.dueAt ? (late ? 'Overdue · ' : 'Due ') + ae(ticket.dueAt) : 'No due date' }),
+                e('span', { 'aria-hidden': 'true', children: '›' }),
+              ],
+            }, key);
+          }),
+        ],
+      }) }),
+      selected && e('aside', { class: 'islandPanel expanded', tabIndex: -1, 'aria-label': 'Ticket details',
+        children: e(TheirTicket, { ticket: selected.ticket, client: selected.client, ours: true, from: 'Tickets', back, complete }, selected.key) }),
+    ],
+  });
+}
+
+function companyDomain(value) {
+  const trimmed = value.trim();
+  try {
+    const url = new URL(/^https?:\/\//i.test(trimmed) ? trimmed : 'https://' + trimmed);
+    const host = url.hostname.replace(/^www\./, '').replace(/\.$/, '');
+    if (!url.username && !url.password && host.length <= 253 &&
+        /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]+$/i.test(host)) return host;
+  } catch {}
+  return '';
+}
+
+function poolProblem(pool, credits) {
+  if (pool?.freeSeats === 0) return 'Your agency needs one free seat.';
+  if (!Number.isFinite(pool?.credits) || (pool.freeSeats !== null && !Number.isInteger(pool.freeSeats)))
+    return 'Refresh to check your agency’s available seats and credits.';
+  if (!Number.isSafeInteger(credits) || credits < 0 || credits > pool.credits)
+    return 'Enter a whole number from 0 to ' + J(pool.credits) + '.';
+}
+
+function NewOrg({ portfolio, refresh, open, home }) {
+  const [name, setName] = q('');
+  const [site, setSite] = q('');
+  const [billing, setBilling] = q('');
+  const [amount, setAmount] = q('');
+  const [review, setReview] = q(null);
+  const [busy, setBusy] = q(false);
+  const [outcome, setOutcome] = q(null);
+  const [error, setError] = q('');
+  const mounted = _e(true);
+  const heading = _e(null);
+  const { pool, agency, orgs } = portfolio;
+  const domain = companyDomain(site);
+  const existing = domain && orgs.find((org) => companyDomain(org.domain || '') === domain);
+  const managed = billing === 'AGENCY_MANAGED';
+  const credits = managed ? Number(amount) : 0;
+  const problem = managed && poolProblem(pool, credits);
+  const canCreate = !Live.on || AGENCY.orgCreation;
+  const draft = { name: name.trim(), domain, billing, ...(credits ? { credits } : {}) };
+  const ready = draft.name && domain && billing && !problem && !existing;
+  Ha(() => () => { mounted.current = false; }, []);
+  Ha(() => { if (review || outcome || error) heading.current?.focus(); }, [review, outcome, error]);
+  const submit = async () => {
+    if (busy || !review || !canCreate || outcome) return;
+    const session = Live.session;
+    const current = () => mounted.current && Live.session === session;
+    let sent = false;
+    setBusy(true);
+    setError('');
+    try {
+      const check = Live.on ? await Q('agency-list-orgs') : it.portfolio;
+      if (!current()) return;
+      if (check.agency?.orgId !== agency.orgId || !Array.isArray(check.orgs)) throw wrongWorkspace();
+      const found = check.orgs.find((org) => companyDomain(org.domain || '') === review.domain);
+      if (found) {
+        setOutcome({ title: 'Already in your agency', message: 'No changes made.', id: found.orgId });
+      } else {
+        if (managed && (poolProblem(check.pool, credits) || check.pool.credits !== review.pool.credits ||
+            check.pool.freeSeats !== review.pool.freeSeats))
+          throw Error('Your agency pool changed. Refresh and review the new balance.');
+        const input = { name: review.name, domain: review.domain, billing: review.billing };
+        if (review.credits) input.credits = review.credits;
+        sent = true;
+        const result = Live.on ? await Lc('agency-create-org', input, confirmedOrg)
+          : it.createOrg(input);
+        if (!current()) return;
+        if (result.error || typeof result.created !== 'boolean' ||
+            (result.org?.domain && companyDomain(result.org.domain) !== input.domain)) throw wrongWorkspace();
+        const title = result.created ? (Live.on ? 'Organization created' : 'Demo organization created')
+          : result.alreadyExisted ? 'Already in your agency' : 'No organization created';
+        const message = result.message || (result.created
+          ? 'Add client context before building agents. Invite client teammates when you’re ready.'
+          : 'Check the organization in Swan.');
+        setOutcome({ title, message, warning: result.warning || result.warnings?.join(' '), id: result.org?.orgId });
+      }
+      await refresh();
+    } catch (failure) {
+      if (!current()) return;
+      if (sent) setOutcome({ title: 'Creation unconfirmed',
+        message: 'Check the portfolio and Swan before trying again. The request may have completed.' });
+      else { setReview(null); setError(failure.message); }
+    } finally {
+      if (current()) setBusy(false);
+    }
+  };
+  const field = (label, value, update, attrs) => e('label', {
+    class: 'orgField', children: [label, e('input', {
+      value, ...attrs, onInput: (event) => { update(event.currentTarget.value); setError(''); },
+    })],
+  });
+  const choice = (value, label, detail) => e(TicketChoice, {
+    label, detail, selected: billing === value, choose: () => { setBilling(value); setError(''); },
+  });
+  const created = outcome?.id && orgs.find((org) => org.orgId === outcome.id);
+  const sample = Ne(() => ({ orgId: 'new-client', reviews: [{ status: 'NOT_STARTED' }] }), []);
+  const poolAtReview = review?.pool || pool;
+  return e('main', { class: 'agencyPage orgPage', children: e('div', { class: 'orgLayout', children: [
+    e('section', { class: 'orgForm', children: [
+      e('h1', { ref: heading, tabIndex: -1, children: outcome?.title || (review ? 'Review new organization' : 'New organization') }),
+      outcome ? [
+        e('p', { role: 'status', children: outcome.message }),
+        outcome.warning && e('p', { role: 'alert', children: outcome.warning }),
+        e('button', { class: 'action', disabled: busy, onClick: () => created ? open(created) : home(),
+          children: created ? 'Open ' + created.name : 'Back to portfolio' }),
+      ] : review ? [
+        e('p', { children: ['Create ', e('strong', { children: review.name }), ' (' + review.domain + ') under ' + agency.name +
+          (managed ? ' using one agency seat and ' + plural(credits, 'credit') + '.' : ' on a free trial starting today, with the client responsible for billing.')] }),
+        managed && !credits && e('p', { children: 'Automations cannot run until credits are added.' }),
+        e('p', { children: 'You’ll join as admin. If the company already has a Swan org, Swan may forward the request to its team instead of creating a new one.' }),
+        !Live.on && e('p', { children: 'Demo only. Reset this portfolio to remove the simulated org.' }),
+        e('div', { class: 'orgButtons', children: [
+          e('button', { class: 'outline', disabled: busy, onClick: () => setReview(null), children: 'Edit' }),
+          e('button', { class: 'action', disabled: busy, onClick: submit,
+            children: busy ? 'Checking with Swan…' : Live.on ? 'Confirm and create' : 'Create demo org' }),
+        ] }),
+      ] : [
+        e('p', { children: 'Add a client workspace to ' + agency.name + '.' }),
+        field('Company name', name, setName, { placeholder: 'Acme', autoComplete: 'off' }),
+        field('Company domain', site, setSite, { placeholder: 'acme.com', autoCapitalize: 'none', spellCheck: false }),
+        !!site && !domain && e('small', { children: 'Enter a company domain, for example acme.com.' }),
+        existing ? [
+          e('p', { children: 'This domain is already in your portfolio.' }),
+          e('button', { class: 'outline', onClick: () => open(existing), children: 'Open ' + existing.name }),
+        ] : [
+          e('div', { class: 'ticketEditor orgBilling', role: 'group', 'aria-label': 'Billing', children: [
+            e('strong', { children: 'Who pays Swan?' }),
+            choice('AGENCY_MANAGED', 'Agency pays', 'Use one seat and optional credits from your pool.'),
+            choice('SELF_MANAGED', 'Client pays', 'Start a free trial today. No agency seats or credits used.'),
+          ] }),
+          managed && field('Starting credits (optional)', amount, setAmount, { type: 'number', min: 0, step: 1, placeholder: '0' }),
+          (problem || error) && e('p', { role: 'alert', children: problem || error }),
+          canCreate ? e('button', { class: 'action', disabled: !ready, onClick: () => setReview({ ...draft, pool }),
+            children: 'Review organization' }) : e('p', { children: 'Creation is disabled. Ask an agency admin to enable organization creation in the artifact setup.' }),
+        ],
+      ],
+    ] }),
+    e('section', { class: 'orgPreview', children: [
+      e('div', { class: 'orgIsland', style: { backgroundImage: 'url(' + Br + ')' }, children: e(jo, { client: sample }) }),
+      e('h2', { children: draft.name || 'Your new client' }),
+      e('p', { children: domain || 'Company domain' }),
+      billing && !outcome && !existing && e('strong', { children: managed ? 'Agency pays' : 'Client pays · free trial' }),
+      managed && !problem && !outcome && !existing && e('div', { class: 'poolPreview', children: [
+        e('p', { children: 'Agency pool after creation' }),
+        e('strong', { children: (poolAtReview.freeSeats === null ? 'Unlimited seats' : plural(poolAtReview.freeSeats - 1, 'free seat')) +
+          ' · ' + plural(poolAtReview.credits - credits, 'credit') }),
+      ] }),
+    ] }),
+  ] }) });
+}
+
+const pageIcon = (d) => e('svg', {
+  viewBox: '0 0 24 24', width: 18, height: 18, fill: 'none', stroke: 'currentColor',
+  'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true',
+  children: e('path', { d }),
+});
+
 function Vr({ snapshot: t }) {
   let chart = _e({}),
     [a, o] = q(t),
     [r, u] = q(!1),
-    [l, d] = q(!1),
+    [page, setPage] = q('Portfolio'),
+    [ticketRevision, reloadTickets] = q(0),
     [n, g] = q(-1),
     [S, x] = q(''),
     [w, C] = q(''),
@@ -11482,14 +11919,14 @@ function Vr({ snapshot: t }) {
         C(A.orgId),
         L(B),
         p(B !== 'Overview'),
-        d(!1));
+        setPage('Portfolio'));
     },
     me = () => {
       (C(''), p(!1));
     },
     _up = usePanel(c && !w, () => me()),
     xe = () => {
-      (d(!1), p(!0), C(''));
+      (setPage('Portfolio'), p(!0), C(''));
     },
     Je = () => {
       (g(-1), x(''));
@@ -11508,13 +11945,13 @@ function Vr({ snapshot: t }) {
   return (
     he(() => {
       let A = (B) => {
-        (B.key === 'Escape' && (l ? d(!1) : w && c ? (p(!1), L('Overview')) : w || c ? me() : Je()),
-          B.key === '/' &&
+        (B.key === 'Escape' && (page === 'Build' ? setPage('Portfolio') : page !== 'Portfolio' ? undefined : w && c ? (p(!1), L('Overview')) : w || c ? me() : Je()),
+          page === 'Portfolio' && B.key === '/' &&
             !['INPUT', 'TEXTAREA', 'SELECT'].includes(B.target.tagName) &&
             (B.preventDefault(), U.current?.focus()));
       };
       return (window.addEventListener('keydown', A), () => window.removeEventListener('keydown', A));
-    }, [l, w, c]),
+    }, [page, w, c]),
     he(() => {
       if (m) {
         let A = setTimeout(() => h(''), 5500);
@@ -11542,25 +11979,19 @@ function Vr({ snapshot: t }) {
             e('nav', {
               'aria-label': 'Main',
               children: [
-                e('button', {
-                  'aria-label': 'Portfolio',
-                  title: 'Portfolio',
-                  'aria-current': l ? void 0 : 'page',
-                  class: l ? '' : 'active',
-                  onClick: () => {
-                    (l || me(), d(!1));
-                  },
-                  children: [e(fa, {}), 'Portfolio'],
-                }),
-                e('button', {
-                  'aria-label': 'Build',
-                  title: 'Build',
-                  'aria-current': l ? 'page' : void 0,
-                  class: l ? 'active' : '',
-                  onClick: () => d(!0),
-                  children: [e(be, {}), 'Build'],
-                }),
-              ],
+                ['Portfolio', e(fa, {})], ['Tickets', pageIcon('M4 4h16v16H4z M8 9h8 M8 14h5')],
+                ['Build', e(be, {})], ['New org', pageIcon('M12 5v14 M5 12h14')],
+              ].map(([label, icon]) => e('button', {
+                'aria-label': label, title: label,
+                'aria-current': page === label ? 'page' : undefined,
+                class: page === label ? 'active' : '',
+                onClick: () => {
+                  if (label === 'Portfolio' && page === label) me();
+                  if (label === 'Tickets' || label === 'New org') me();
+                  setPage(label);
+                },
+                children: [icon, label],
+              }, label)),
             }),
             e('div', { class: 'spacer' }),
             e('label', {
@@ -11598,13 +12029,17 @@ function Vr({ snapshot: t }) {
               title: 'Refresh portfolio',
               disabled: s,
               class: s ? 'spin' : '',
-              onClick: () => Qe(),
+              onClick: async () => {
+                await Qe();
+                if (page === 'Tickets') reloadTickets((n) => n + 1);
+              },
               children: e(Ca, {}),
             }),
           ],
         }),
-        l
-          ? e(BuildScreen, { clients: _, initial: E, notify: h })
+        page === 'Tickets' ? e(AgencyInbox, { clients: O, notify: h, refresh: Qe }, ticketRevision)
+          : page === 'New org' ? e(NewOrg, { portfolio: a, refresh: Qe, open: Y, home: () => setPage('Portfolio') })
+          : page === 'Build' ? e(BuildScreen, { clients: _, initial: E, notify: h })
           : e('main', {
               class: E ? 'working' : '',
               children: E
@@ -11625,7 +12060,7 @@ function Vr({ snapshot: t }) {
                       initialDock: chart.current.dock,
                       paused: chart.current.still,
                       notify: h,
-                      build: () => d(!0),
+                      build: () => setPage('Build'),
                     },
                     E.orgId + !!E.reviews,
                   )

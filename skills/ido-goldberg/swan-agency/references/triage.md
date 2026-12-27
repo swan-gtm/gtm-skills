@@ -15,6 +15,8 @@ Use the thresholds below to interpret a flag. The live overview supplies its own
 
 ## What the counts mean
 
+**Tickets** combines visible agency assignments across all listed clients, including inactive clients. Use the email in the picker to distinguish teammates with identical names. Counts reflect loaded rows. The 50-ticket limit applies per client before filtering. If a list is incomplete, older tickets may have earlier deadlines. Refresh to catch changes by other people.
+
 The map uses the larger of the personal and team ticket counts because they can overlap. **Town Hall → To do** has a narrower scope. The client overview counts open tickets assigned to current agency members. It excludes client-owned, snoozed and expired tickets. An Admin in that client workspace sees all agency assignments there. A Member sees only their own. Zero means no visible assignments for this viewer. Refresh after membership or assignment changes.
 
 Use the overview total even when the list is shorter. It returns at most 50 summaries, newest first. If the total is 63, the oldest 13 are outside this view. Check the source for deadlines before declaring anything clear. Account checks and outreach approvals are separate from the ticket count. If the overview lacks the agency fields, report unavailable coverage and avoid guessing ownership.
