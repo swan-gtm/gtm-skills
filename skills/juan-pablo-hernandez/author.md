@@ -3,6 +3,7 @@ name: Juan Pablo Hernandez
 title: Growth, Firecrawl
 linkedinUrl: https://www.linkedin.com/in/juampihernandez
 companyDomain: firecrawl.dev
+avatarUrl: "https://www.gtmskills.com/authors/juan-pablo-hernandez.jpg"
 email: juan@firecrawl.dev
 ---
 
