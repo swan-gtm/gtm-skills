@@ -3589,6 +3589,8 @@ div.table-row {
 .ticketEditor .ticketResponse { white-space: pre-wrap; font-weight: 650; color: var(--green); }
 .ticketEditor .ticketEffect { border-top: 1px solid var(--line); padding-top: 12px; }
 .ticketEditor [role=alert] { color: var(--bad); }
+/* A failed update has its own link to the ticket. */
+.reading:has(.ticketEditor a.full) > a.full { display: none; }
 .staged > small { display: block; color: var(--soft); }
 .staged dl { margin: 10px 0; border-left: 2px solid var(--line); padding-left: 12px; }
 .staged dt { font-size: 12px; color: var(--soft); font-weight: 600; text-transform: capitalize; }
@@ -4075,7 +4077,7 @@ main.build {
   <body>
     <div id="root"></div>
     <script id="settings">
-const AGENCY = Object.freeze({"connector":"Swan","version":"1.4.3","ticketActions":true,"orgCreation":true});
+const AGENCY = Object.freeze({"connector":"Swan","version":"1.4.4","ticketActions":true,"orgCreation":true});
     </script>
     <script id="saved-library" type="application/json">
 {
@@ -4738,20 +4740,21 @@ var it,
 function Ko(t) {
   return ((it = Ar(t)), structuredClone(it.portfolio));
 }
+// Swan's own words, out of the { orgId, data } an agency connection adds and a batch's per-item results.
+function swanReason(answer) {
+  let body = answer;
+  try { body = JSON.parse(answer); } catch {}
+  body = body?.data ?? body;
+  if (typeof body === 'string') return body.replace(/^Error: /, '');
+  const item = body?.results?.find?.((result) => result?.error) ?? body;
+  const reason = item?.error?.message ?? item?.error ?? item?.message;
+  return typeof reason === 'string' ? reason : '';
+}
 function mcpMsg(t) {
   if (t instanceof Error && !t.code) return t;
   let a = t?.code,
     o = t?.message || '';
-  if (a === 'tool_error') {
-    try {
-      let r = JSON.parse(o);
-      o =
-        r?.error?.message ||
-        r?.message ||
-        (typeof r?.data == 'string' && r.data.replace(/^Error: /, '')) ||
-        o;
-    } catch {}
-  }
+  if (a === 'tool_error') o = swanReason(o) || o;
   let r = {
     server_not_connected: SRV + ' isn\u2019t connected. Check claude.ai Settings \u2192 Connectors.',
     needs_reauth: 'Reconnect ' + SRV + ' in claude.ai Settings \u2192 Connectors.',
@@ -4821,7 +4824,11 @@ async function Lc(tool, input = {}, permission) {
     clearTimeout(timer);
   }
   if (session !== Live.session) throw Error('The portfolio changed. Refresh to continue.');
-  if (result?.isError || result?.error) throw mcpMsg(result.error ?? result);
+  if (result?.error) throw mcpMsg(result.error);
+  if (result?.isError) {
+    const text = result.payload ?? result.content?.[0]?.text ?? 'Swan call failed';
+    throw mcpMsg({ code: 'tool_error', message: typeof text === 'string' ? text : JSON.stringify(text) });
+  }
   let value = result?.payload;
   if (typeof value === 'string') {
     try { value = JSON.parse(value); } catch {}
@@ -6222,6 +6229,15 @@ function ticketSnapshot(ticket) {
   return JSON.stringify([id, title, text, asks, dueAt, expiresAt, assignee?.email, assignee?.id]);
 }
 
+// Swan reports a refusal and a crash the same way. Only an identical open ticket proves that nothing changed.
+async function ticketUnchanged(orgId, before) {
+  try {
+    const now = await readTicket(orgId, before.id);
+    return !now.closedAt && !now.snoozedUntil && (!now.status || now.status === 'OPEN') &&
+      ticketSnapshot(now) === ticketSnapshot(before);
+  } catch { return false; }
+}
+
 const pendingTickets = new Set();
 async function submitTicket(orgId, ticket, change, current) {
   const { id } = ticket;
@@ -6229,11 +6245,14 @@ async function submitTicket(orgId, ticket, change, current) {
   if (pendingTickets.has(key)) throw Error('An update is already in progress.');
   pendingTickets.add(key);
   let submitted = false;
+  let accepted = false;
+  let before;
   let warning = '';
   try {
     const [overview, detail] = await Promise.all([
       Q('agency-get-client-overview', { orgId }), readTicket(orgId, id),
     ]);
+    before = detail;
     const row = agencyDecisions(overview.decisions).data?.tickets.find((item) => item.id === id);
     const owner = ticket.assignee?.email;
     if (!row || !owner || row.assignee?.email !== owner || (row.orgId && row.orgId !== orgId) ||
@@ -6251,18 +6270,33 @@ async function submitTicket(orgId, ticket, change, current) {
       ? change.ids?.length !== 1 || change.ids[0] !== id
       : change.id !== id)) throw Error('Check the selected ticket.');
     submitted = true;
-    const result = Live.on ? await Lc(tool, input, confirmedTicket) : it.run(tool, input);
+    // Swan takes a resolve as one ticket or as { note, items }. Each version ignores the other's fields.
+    const sent = tool === 'swan-resolve-ticket'
+      ? { ...input, note: 'Answer from Swan Agency', items: [change] } : input;
+    const answer = Live.on ? await Lc(tool, sent, confirmedTicket) : it.run(tool, input);
+    const result = answer.results?.[0]?.data ?? answer;
     warning = [result.warning, result.warnings].flat().filter(Boolean).join(' ');
-    if (result.error || result.success === false) throw Error('Update failed.');
+    if (answer.results?.some((item) => item?.error) || result.error || result.success === false)
+      throw Object.assign(Error(swanReason(answer) || 'Update failed.'), { code: 'tool_error' });
+    accepted = true;
     if (!current()) return;
     const after = await readTicket(orgId, id);
-    if (change.until ? Date.parse(after.snoozedUntil) !== Date.parse(change.until)
+    if (change.until ? Date.parse(after.snoozedUntil?.split(' ')[0]) !== Date.parse(change.until)
         : !after.closedAt && after.status !== 'CLOSED') throw Error('Status not confirmed.');
     return [change.until ? 'Ticket snoozed.' : change.note ? 'Ticket dismissed.' : 'Ticket resolved.', warning]
       .filter(Boolean).join(' ');
   } catch (error) {
     if (!submitted) throw error;
-    throw Error('Couldn’t verify the update. Check the ticket in Swan before trying again. ' + warning);
+    const refused = !accepted && error.code === 'tool_error';
+    // Swan rejects a tool name before it runs anything.
+    const message = refused && error.message.includes('is not behind this tool')
+      ? 'Nothing changed. This connection can’t ' + (change.until ? 'snooze' : change.note ? 'dismiss' : 'resolve') +
+        ' tickets from this page. Open the ticket in Swan to continue.'
+      : refused && await ticketUnchanged(orgId, before)
+        ? 'Nothing changed. Swan didn’t accept this update. Its reason: “' +
+          (error.message.length > 300 ? error.message.slice(0, 300) + '…' : error.message) + '”'
+        : 'Couldn’t verify the update. Check the ticket in Swan before trying again. ' + warning;
+    throw Object.assign(Error(message), { openInSwan: true });
   } finally {
     pendingTickets.delete(key);
   }
@@ -6367,7 +6401,7 @@ function TicketActions({ client, ticket, complete }) {
   const [until, setUntil] = q('');
   const [review, setReview] = q(null);
   const [busy, setBusy] = q(false);
-  const [error, setError] = q('');
+  const [error, setError] = q(null);
   const mounted = _e(true);
   const heading = _e(null);
   const session = Live.session;
@@ -6398,7 +6432,7 @@ function TicketActions({ client, ticket, complete }) {
       const result = await submitTicket(client.orgId, ticket, review, current);
       if (current()) complete((Live.on ? '' : 'Demo · ') + result);
     } catch (failure) {
-      if (current()) { setBusy(false); setError(failure.message); }
+      if (current()) { setBusy(false); setError(failure); }
     }
   };
   const askList = supported && asks.map((ask, i) => e(AskEditor, {
@@ -6432,7 +6466,10 @@ function TicketActions({ client, ticket, complete }) {
             e('p', { children: 'Open this request in Swan or use the prompt below to answer.' }),
           ]
         : asks.length ? askList : textAnswer('Message for the run', message, setMessage)),
-      error ? e('p', { role: 'alert', children: error }) : [
+      error ? [
+        e('p', { role: 'alert', children: error.message }),
+        error.openInSwan && e(Xa, { url: ticket.url }),
+      ] : [
         (supported || mode !== 'Resolve') && e('button', {
           class: 'action full', disabled: !change || busy,
           onClick: review ? submit : () => setReview(change),
