@@ -9,7 +9,7 @@ tags: [RevOps, Leadership, Sales]
 
 Use this when someone runs multiple client workspaces and needs a daily view of what the agency can unblock.
 
-Produce a private, interactive portfolio and a short queue of decisions. Operators can handle agency tickets in the drawer when enabled. Agency admins can separately enable client organization creation. Other actions offer prompts to inspect and copy into a separate chat.
+Produce a private, interactive portfolio and a short queue of decisions. Operators can handle agency tickets in the drawer when enabled. Agency admins can separately enable client organization creation. Other actions offer prompts to copy into a separate chat.
 
 ## Set up the portfolio
 
@@ -44,7 +44,7 @@ In Barracks, read the affected agent’s goal, latest review and execution histo
 
 ## Hand off one decision at a time
 
-Give the operator the client, observation, evidence, owner, next step and a concrete check for recovery. For an agency ticket, let the operator choose each response, review the exact effect and confirm the change in the drawer. A resolution resumes the run and may immediately execute approved actions. For other work or a read-only installation, preview the copied prompt and require separate approval in chat. After a change, refresh and verify the outcome before marking the item clear.
+Give the operator the client, observation, evidence, owner, next step and a concrete check for recovery. For an agency ticket, let the operator choose each response, review the exact effect and confirm the change in the drawer. A resolution resumes the run and may immediately execute approved actions. For other work or a read-only installation, read the pasted prompt before sending it and require separate approval in chat. After a change, refresh and verify the outcome before marking the item clear.
 
 For a client update, lead with outcomes, include the one decision needed from them and leave out internal billing, seat counts and individual performance judgments. Keep it under 220 words.
 
