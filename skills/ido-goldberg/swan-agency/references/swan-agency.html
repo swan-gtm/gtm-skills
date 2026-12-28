@@ -4075,7 +4075,7 @@ main.build {
   <body>
     <div id="root"></div>
     <script id="settings">
-const AGENCY = Object.freeze({"connector":"Swan","version":"1.4.2","ticketActions":true,"orgCreation":true});
+const AGENCY = Object.freeze({"connector":"Swan","version":"1.4.3","ticketActions":true,"orgCreation":true});
     </script>
     <script id="saved-library" type="application/json">
 {
@@ -7622,7 +7622,7 @@ function _r({ row: t, back: a, client: o, notify: l }) {
                     disabled: !L.trim(),
                     onClick: async () => {
                       try {
-                        (await navigator.clipboard.writeText(L), l('Draft copied'));
+                        (await copyText(L), l('Draft copied'));
                       } catch {
                         l('Select the draft to copy it manually.');
                       }
@@ -8171,6 +8171,29 @@ const PROMPTS = {
     ),
 };
 
+// Claude shows this page in a frame where navigator.clipboard is often blocked. Selecting the text
+// and copying it works there, but only directly inside the click, so it goes first.
+async function copyText(text) {
+  const from = document.activeElement;
+  const box = document.createElement('textarea');
+  box.value = text;
+  box.readOnly = true;
+  box.setAttribute('aria-hidden', 'true');
+  box.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+  document.body.append(box);
+  let copied = false;
+  try {
+    box.focus({ preventScroll: true });
+    box.setSelectionRange(0, text.length);
+    copied = document.execCommand('copy');
+  } catch {
+    // The clipboard API below is the second try.
+  } finally {
+    box.remove();
+    from?.focus?.({ preventScroll: true });
+  }
+  if (!copied) await navigator.clipboard.writeText(text);
+}
 // One click copies the prompt. The note under the button says what to do with it.
 function CopyPrompt({ prompt, label, primary, disabled, anyChat }) {
   const [state, setState] = q('');
@@ -8181,7 +8204,7 @@ function CopyPrompt({ prompt, label, primary, disabled, anyChat }) {
   }, [state]);
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(prompt);
+      await copyText(prompt);
       setState('copied');
     } catch {
       setState('manual');

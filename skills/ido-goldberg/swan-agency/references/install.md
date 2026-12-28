@@ -1,6 +1,6 @@
 # Install Swan Agency
 
-**Version 1.4.2 · 2026-12-28**
+**Version 1.4.3 · 2026-12-28**
 
 Paste this into Claude after the release is on the public main branch.
 
@@ -72,6 +72,10 @@ Town Hall reads agency tickets directly from the client overview. Opening a summ
 4. Update the same artifact using the Install steps. Preserve its link, privacy settings and connector name. Keep the new version number. Recheck the agency, one client and the displayed version. Never update on a schedule without approval. If the operator requests a weekly check, schedule a notification only.
 
 ## Release notes
+
+### 1.4.3 · 2026-12-28
+
+Copy buttons now copy straight to the clipboard inside Claude. Before, they could open a text box instead. No permissions changed.
 
 ### 1.4.2 · 2026-12-28
 
