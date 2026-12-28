@@ -1,6 +1,6 @@
 # Install Swan Agency
 
-**Version 1.4.1 · 2026-12-28**
+**Version 1.4.2 · 2026-12-28**
 
 Paste this into Claude after the release is on the public main branch.
 
@@ -72,6 +72,10 @@ Town Hall reads agency tickets directly from the client overview. Opening a summ
 4. Update the same artifact using the Install steps. Preserve its link, privacy settings and connector name. Keep the new version number. Recheck the agency, one client and the displayed version. Never update on a schedule without approval. If the operator requests a weekly check, schedule a notification only.
 
 ## Release notes
+
+### 1.4.2 · 2026-12-28
+
+The header shows your agency’s name next to the Swan mark, in the same font as the headings. The menu on the right shows **Live** or **Demo**. No permissions changed.
 
 ### 1.4.1 · 2026-12-28
 
