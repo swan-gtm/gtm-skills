@@ -1,6 +1,6 @@
 # Install Swan Agency
 
-**Version 1.4.3 · 2026-12-28**
+**Version 1.4.4 · 2026-12-28**
 
 Paste this into Claude after the release is on the public main branch.
 
@@ -62,6 +62,7 @@ Town Hall reads agency tickets directly from the client overview. Opening a summ
 
 - **Demo after setup.** Check the connector name in both settings and the declaration. Verify agency access, organization policy and the viewer’s grants, then reload. Never infer that a missing tool alone proves the account type.
 - **Only one section fails.** Check that section’s grants and client access. If the agency ticket fields are missing, check that the connector has the updated client overview. **Open** still shows visible tickets without assuming ownership. Build can still show the dated copy of the agent library.
+- **A ticket says “This connection can’t resolve tickets from this page.”** Nothing changed. Choose **Open in Swan** and answer the ticket there. A new install or extra permissions do not change this.
 - **A colleague cannot connect.** Each person should install their own private copy with their own connector. Never share a live client feed as a workaround.
 
 ## Update
@@ -72,6 +73,10 @@ Town Hall reads agency tickets directly from the client overview. Opening a summ
 4. Update the same artifact using the Install steps. Preserve its link, privacy settings and connector name. Keep the new version number. Recheck the agency, one client and the displayed version. Never update on a schedule without approval. If the operator requests a weekly check, schedule a notification only.
 
 ## Release notes
+
+### 1.4.4 · 2026-12-28
+
+Resolving a ticket works with the latest version of Swan. Update now, because older copies can no longer resolve tickets. A successful snooze no longer shows an error. When Swan does not accept an update, the drawer says that nothing changed, shows Swan’s reason and offers **Open in Swan**. No permissions changed.
 
 ### 1.4.3 · 2026-12-28
 
