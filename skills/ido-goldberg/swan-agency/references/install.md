@@ -76,7 +76,7 @@ Town Hall reads agency tickets directly from the client overview. Opening a summ
 
 ### 1.4.4 · 2026-12-28
 
-Resolving a ticket works with both the current and the next version of Swan. Update before Swan’s next release, because older copies can no longer resolve tickets after it. A successful snooze no longer shows an error. When Swan does not accept an update, the drawer says that nothing changed, shows Swan’s reason and offers **Open in Swan**. No permissions changed.
+Resolving a ticket works with the latest version of Swan. Update now, because older copies can no longer resolve tickets. A successful snooze no longer shows an error. When Swan does not accept an update, the drawer says that nothing changed, shows Swan’s reason and offers **Open in Swan**. No permissions changed.
 
 ### 1.4.3 · 2026-12-28
 
